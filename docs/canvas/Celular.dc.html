@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Ambiance no celular</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/filete/tokens.css">
+<link rel="stylesheet" href="ds/filete/components/bundle.css">
+<script src="ds/filete/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+:root{--acento:oklch(50% 0.17 15);--acento-cursor:#8f1c34;--acento-toque:#751429;--acento-suave:#fceeee;--acento-linha:#e8b5b8;--acento-coluna:#fcf5f5;--cone:rgba(175,40,67,0.13);--cone-base:rgba(175,40,67,0.07);--brilho-fio:0 0 2px #af284380;--foco:0 0 0 1px #af284380}
+.am-redondo{display:grid;place-items:center;width:56px;height:56px;border:0;border-radius:999px;background:#27272a;color:#fafafa;cursor:pointer}
+.am-redondo svg{width:22px;height:22px}
+.am-chip{flex:none;height:36px;padding:0 14px;border:1px solid var(--linha);border-radius:999px;background:var(--branco);font:500 13px var(--font-cartao);color:var(--tinta);cursor:pointer}
+.am-chip[aria-pressed="true"]{border-color:var(--acento-linha);background:var(--acento-suave);color:var(--acento)}
+.am-onda span{transition:height .5s ease,width .5s ease,opacity .5s ease}
+@media (prefers-reduced-motion: reduce){.am-onda span{transition:none}}
+</style>
+</helmet>
+<div class="ft-pagina celular" style="width: 390px; height: 844px; display: flex; flex-direction: column; font-family: var(--font-texto); color: var(--tinta);">
+<div class="ft-luz ft-refletor" aria-hidden="true"></div>
+<div class="ft-luz ft-cone" aria-hidden="true"></div>
+
+<sc-if value="{{ claro }}" hint-placeholder-val="{{ true }}">
+<header class="ft-barra" style="position: relative; z-index: 3; flex: none; padding-left: 8px;">
+  <sc-if value="{{ comVoltar }}" hint-placeholder-val="{{ false }}"><button class="ft-ic" aria-label="Voltar" onClick="{{ voltar }}"><span class="ft-ic-slot" data-icone="ant"></span></button></sc-if>
+  <span class="ft-marca-ic" style="padding-left: 8px;" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 10v4M6 7v10M9 9v6M12 11v2"/><path d="M15 8h6M15 12h6M15 16h4"/></svg></span><span class="ft-marca">Ambiance</span>
+  <span class="ft-espaco"></span>
+  <span class="ft-ini p">GM</span>
+</header>
+</sc-if>
+
+<!-- HOJE -->
+<sc-if value="{{ emLista }}" hint-placeholder-val="{{ true }}">
+<div style="flex: 1; min-height: 0; overflow: auto; position: relative; z-index: 1; padding: 20px 12px 0; display: flex; flex-direction: column; gap: 4px;">
+  <h1 class="ft-titulo-pagina" style="margin: 0 8px 12px;">Hoje</h1>
+  <sc-for list="{{ hoje }}" as="c" hint-placeholder-count="4">
+    <button class="ft-pessoa" style="min-height: 64px;" onClick="{{ c.abrir }}">
+      <span class="ft-ini">{{ c.ini }}</span>
+      <span style="flex: 1; min-width: 0;"><b>{{ c.nome }}</b><small>{{ c.linha }}</small></span>
+      <span class="ft-ponto" style="--sinal: {{ c.cor }};"></span>
+    </button>
+  </sc-for>
+</div>
+<div class="ft-dock" style="flex: none;">
+  <button class="ft-btn principal" style="height: 52px; font-size: 14px;" onClick="{{ gravarAvulso }}"><span class="ft-ic-slot" data-icone="mic"></span>Gravar agora</button>
+  <button class="ft-btn discreto" style="height: 40px;" onClick="{{ enviar }}"><span class="ft-ic-slot" data-icone="anexo"></span>Enviar uma gravação</button>
+</div>
+</sc-if>
+
+<!-- CONSULTA PRONTA -->
+<sc-if value="{{ emPronta }}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; min-height: 0; position: relative; z-index: 1; padding: 24px 20px 0; display: flex; flex-direction: column; gap: 6px;">
+  <span class="ft-ini g">{{ ini }}</span>
+  <h1 class="ft-titulo-pagina" style="margin: 12px 0 0;">{{ nome }}</h1>
+  <span style="font-size: 14px; color: var(--tinta-apagada);">{{ quando }}</span>
+</div>
+<div class="ft-dock" style="flex: none; gap: 8px;">
+  <button class="ft-btn principal" style="height: 52px; font-size: 14px;" onClick="{{ gravar }}"><span class="ft-ic-slot" data-icone="mic"></span>Gravar o ambiente</button>
+  <button class="ft-btn contorno" style="height: 52px; font-size: 14px;" onClick="{{ abrirSala }}"><span class="ft-ic-slot" data-icone="tele"></span>Abrir sala de vídeo</button>
+  <button class="ft-btn discreto" style="height: 40px;" onClick="{{ copiar }}"><span class="ft-ic-slot" data-icone="link"></span>{{ textoLink }}</button>
+</div>
+</sc-if>
+
+<!-- GRAVANDO -->
+<sc-if value="{{ emGravando }}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; min-height: 0; position: relative; z-index: 1; padding: 24px 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; text-align: center;">
+  <span class="ft-vivo"><span class="ft-ponto"></span>Gravando</span>
+  <span style="font: 400 64px/1 var(--font-numero); letter-spacing: -0.03em; font-variant-numeric: tabular-nums;">{{ tempo }}</span>
+  <div class="am-onda" style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 4px; height: 80px;" aria-hidden="true">
+    <sc-for list="{{ barras }}" as="b" hint-placeholder-count="28"><span style="display: block; width: 5px; border-radius: 3px; background: var(--acento); height: {{ b.h }}px;"></span></sc-for>
+  </div>
+  <span style="font-size: 14px; color: var(--tinta-apagada);">{{ nome }}. A gravação continua com a tela apagada.</span>
+  <span class="ft-estado" style="--sinal: var(--sinal-verde); font-size: 12px; white-space: normal;"><span class="ft-ponto"></span>{{ textoCopia }}</span>
+</div>
+<div class="ft-dock" style="flex: none; gap: 8px;">
+  <button class="ft-btn principal" style="height: 56px; font-size: 15px;" onClick="{{ encerrar }}"><span class="ft-ic-slot" data-icone="parar"></span>Encerrar consulta</button>
+</div>
+</sc-if>
+
+<!-- SALA -->
+<sc-if value="{{ emSala }}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; position: relative; background: var(--zinco-900); color: #fafafa; overflow: hidden;">
+  <div style="position: absolute; inset: 0; display: grid; place-items: center;">
+    <sc-if value="{{ dentro }}" hint-placeholder-val="{{ false }}"><span class="ft-ini g" style="width: 104px; height: 104px; font-size: 30px;">{{ ini }}</span></sc-if>
+    <sc-if value="{{ esperando }}" hint-placeholder-val="{{ true }}"><span style="color: #a1a1aa; font-size: 14px;">Esperando você deixar entrar</span></sc-if>
+  </div>
+  <span style="position: absolute; left: 16px; top: 16px; display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: rgba(24,24,27,0.6); font: 500 12px var(--font-enfase);"><span class="ft-ponto" style="background: var(--ao-vivo);"></span>{{ tempo }}</span>
+  <sc-if value="{{ esperando }}" hint-placeholder-val="{{ true }}">
+    <div style="position: absolute; left: 12px; right: 12px; top: 176px; display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 16px; background: #fafafa; color: var(--tinta); box-shadow: var(--sombra-janela);">
+      <span class="ft-ini p">{{ ini }}</span>
+      <span style="flex: 1; font-size: 13px; line-height: 1.35;"><b style="font: 500 14px var(--font-cartao);">{{ nome }}</b><br>está na sala de espera</span>
+      <button class="ft-btn principal pequeno" style="height: 40px;" onClick="{{ admitir }}">Deixar entrar</button>
+    </div>
+  </sc-if>
+  <span style="position: absolute; left: 16px; bottom: 116px; display: flex; align-items: center; gap: 6px; font: 500 15px var(--font-cartao);"><span class="ft-ponto" style="background: {{ conexaoCor }};"></span>{{ nome }}</span>
+  <div style="position: absolute; right: 14px; top: 14px; width: 104px; height: 150px; border-radius: 14px; background: #3f3f46; display: grid; place-items: center; box-shadow: 0 0 0 1px rgba(255,255,255,0.18); font: 500 12px var(--font-cartao);">Você</div>
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 16px 20px 28px; display: flex; justify-content: center; gap: 16px; background: linear-gradient(180deg, transparent, rgba(9,9,11,0.7));">
+    <button class="am-redondo" aria-label="{{ textoMic }}" aria-pressed="{{ micAria }}" onClick="{{ alternarMic }}"><span class="ft-ic-slot" data-icone="mic"></span></button>
+    <button class="am-redondo" aria-label="{{ textoCam }}" aria-pressed="{{ camAria }}" onClick="{{ alternarCam }}"><span class="ft-ic-slot" data-icone="tele"></span></button>
+    <button class="am-redondo" aria-label="Encerrar para todos" style="width: 72px; background: var(--acento);" onClick="{{ encerrar }}"><span class="ft-ic-slot" data-icone="parar"></span></button>
+  </div>
+</div>
+</sc-if>
+
+<!-- PREPARO -->
+<sc-if value="{{ emPreparo }}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; position: relative; z-index: 1; padding: 24px 20px; display: flex; flex-direction: column; justify-content: center; gap: 20px;">
+  <div class="am-onda" style="display: flex; align-items: center; gap: 20px; height: 80px;" aria-hidden="true">
+    <div style="display: flex; align-items: center; gap: 4px;"><sc-for list="{{ ondaBarras }}" as="b" hint-placeholder-count="10"><span style="display: block; width: 5px; border-radius: 3px; background: var(--acento); height: {{ b.h }}px; opacity: {{ b.o }};"></span></sc-for></div>
+    <div style="display: flex; flex-direction: column; gap: 9px;"><sc-for list="{{ ondaLinhas }}" as="l" hint-placeholder-count="5"><span style="display: block; height: 5px; border-radius: 3px; background: var(--acento); width: {{ l.w }}px; opacity: {{ l.o }};"></span></sc-for></div>
+  </div>
+  <div style="display: grid; gap: 4px;">
+    <span style="font: 500 18px/1.3 var(--font-cartao);">{{ textoPreparo }}</span>
+    <span style="font-size: 14px; color: var(--tinta-apagada);">{{ nome }}. Pode fechar o app; os documentos ficam nesta consulta.</span>
+  </div>
+</div>
+</sc-if>
+
+<!-- DOCUMENTOS -->
+<sc-if value="{{ emPronto }}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; min-height: 0; position: relative; z-index: 1; display: flex; flex-direction: column;">
+  <div style="padding: 18px 20px 10px;">
+    <h1 class="ft-titulo-pagina" style="margin: 0; font-size: 24px;">{{ nome }}</h1>
+    <span style="font-size: 13px; color: var(--tinta-apagada);">{{ quando }}</span>
+  </div>
+  <div style="display: flex; gap: 8px; overflow-x: auto; padding: 4px 20px 12px;" role="tablist">
+    <sc-for list="{{ docs }}" as="d" hint-placeholder-count="4"><button class="am-chip" role="tab" aria-pressed="{{ d.atual }}" onClick="{{ d.abrir }}">{{ d.nome }}</button></sc-for>
+  </div>
+  <div style="flex: 1; min-height: 0; overflow: auto; padding: 4px 20px 20px; white-space: pre-line; font-size: 16px; line-height: 1.65;">{{ docTexto }}</div>
+  <div class="ft-dock" style="flex: none; grid-template-columns: 1fr 1fr; gap: 8px;">
+    <button class="ft-btn contorno" style="height: 48px;" onClick="{{ copiar }}"><span class="ft-ic-slot" data-icone="copiar"></span>{{ textoCopiar }}</button>
+    <button class="ft-btn principal" style="height: 48px;"><span class="ft-ic-slot" data-icone="enviado"></span>Baixar PDF</button>
+  </div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tela: 'lista', sel: 1, seg: 0, prep: 0, doc: 'nota', mic: true, cam: true, leg: true, dentro: false, copiado: false };
+  }
+  componentDidMount() {
+    this.icones();
+    this.t = setInterval(() => {
+      const s = this.state;
+      if (s.tela === 'gravando' || s.tela === 'sala') this.setState({ seg: s.seg + 1 });
+      if (s.tela === 'preparo') this.setState(s.prep >= 11 ? { tela: 'pronto', prep: 12 } : { prep: s.prep + 1 });
+    }, 700);
+  }
+  componentDidUpdate() { this.icones(); }
+  componentWillUnmount() { clearInterval(this.t); }
+  icones() { try { window.Filete && window.Filete.preencherIcones && window.Filete.preencherIcones(); } catch (e) {} }
+  renderVals() {
+    const s = this.state;
+    const lista = [
+      { hora: '08:00', nome: 'Ana Ribeiro', ini: 'AR', tipo: 'presencial', pronto: true, est: 'Documentos prontos', cor: 'var(--sinal-verde)' },
+      { hora: '10:30', nome: 'Marina Alves', ini: 'MA', tipo: 'teleconsulta', est: 'Agora', cor: 'var(--acento)' },
+      { hora: '14:00', nome: 'Rafael Costa', ini: 'RC', tipo: 'teleconsulta', est: 'Mais tarde', cor: 'var(--zinco-300)' },
+      { hora: '16:30', nome: 'Helena Duarte', ini: 'HD', tipo: 'presencial', est: 'Mais tarde', cor: 'var(--zinco-300)' }
+    ];
+    const c = lista[s.sel];
+    const ir = (tela, extra) => this.setState({ tela, copiado: false, ...(extra || {}) });
+    const mm = String(Math.floor(s.seg / 60)).padStart(2, '0') + ':' + String(s.seg % 60).padStart(2, '0');
+    const k = Math.min(s.prep, 12);
+    const T = {
+      nota: ['Nota SOAP', 'S — Duas semanas com sertralina 100 mg. Relata melhora do sono, com despertar precoce, mas consegue voltar a dormir. Ansiedade matinal menor.\n\nO — Exame do estado mental: vigil, orientada, cooperativa. Humor levemente ansioso, afeto congruente. Pensamento organizado. Sem alterações de sensopercepção. Juízo preservado.\n\nA — Resposta parcial e progressiva ao aumento de dose.\n\nP — Manter sertralina 100 mg pela manhã. Exames antes do retorno. Retorno em quatro semanas.'],
+      receita: ['Receita', 'Receituário de controle especial, em duas vias (1ª via retida na farmácia, 2ª via do paciente)\n\nUso oral\n\nCloridrato de sertralina 100 mg (genérico)\nComprimido revestido\nQuantidade: 30 (trinta) comprimidos\n\nTomar 1 (um) comprimido pela manhã, todos os dias, por 30 dias.'],
+      exame: ['Exames', 'Solicito:\n\nHemograma completo\nTSH e T4 livre\nSódio e potássio\nTGO e TGP'],
+      transcricao: ['Transcrição', 'Médico: Como foram essas duas semanas com a dose nova?\nPaciente: Melhor para dormir. Ainda acordo cedo, mas consigo voltar a dormir.\nMédico: E a ansiedade de manhã?\nPaciente: Diminuiu. Teve um dia ruim na segunda.\nMédico: Vamos manter a sertralina em 100 mg e repetir os exames antes do retorno.']
+    };
+    const claro = s.tela !== 'sala';
+    return {
+      claro, comVoltar: claro && s.tela !== 'lista', semVoltar: s.tela === 'lista',
+      emLista: s.tela === 'lista', emPronta: s.tela === 'pronta', emGravando: s.tela === 'gravando', emSala: s.tela === 'sala', emPreparo: s.tela === 'preparo', emPronto: s.tela === 'pronto',
+      hoje: lista.map((x, i) => ({ ...x, linha: x.hora + ', ' + x.tipo + '. ' + x.est, abrir: () => ir(x.pronto ? 'pronto' : 'pronta', { sel: i, seg: 0, prep: 12, doc: 'nota' }) })),
+      nome: c.nome, ini: c.ini, quando: 'Hoje às ' + c.hora + ', ' + c.tipo,
+      voltar: () => ir('lista'),
+      gravar: () => ir('gravando', { seg: 0 }),
+      gravarAvulso: () => ir('gravando', { seg: 0, sel: 1 }),
+      abrirSala: () => ir('sala', { dentro: false }),
+      admitir: () => this.setState({ dentro: true, seg: 0 }),
+      dentro: s.dentro, esperando: !s.dentro,
+      conexaoCor: s.dentro ? (s.seg % 20 < 15 ? 'var(--sinal-verde)' : 'var(--sinal-ambar)') : '#a1a1aa',
+      legAria: s.leg ? 'true' : 'false', alternarLegenda: () => this.setState({ leg: !s.leg }),
+      legendaVisivel: s.leg && s.dentro && s.seg > 1,
+      legendaAtual: ['Melhor para dormir. Ainda acordo cedo, mas consigo voltar a dormir.', 'A ansiedade de manhã diminuiu.', 'Teve um dia ruim na segunda; no resto, tranquilo.'][Math.floor(s.seg / 5) % 3],
+      enviar: () => ir('preparo', { prep: 0 }),
+      encerrar: () => ir('preparo', { prep: 0 }),
+      copiar: () => this.setState({ copiado: true }),
+      textoLink: s.copiado ? 'Link copiado' : 'Copiar link do paciente',
+      textoCopiar: s.copiado ? 'Copiado' : 'Copiar',
+      tempo: mm,
+      textoCopia: Math.floor(s.seg / 20) === 0 ? 'Cópia de segurança no aparelho. Primeiro envio aos 5 minutos.' : 'Cópia de segurança enviada até ' + String(Math.floor(s.seg / 20) * 5).padStart(2, '0') + ':00.',
+      barras: Array.from({ length: 28 }, (_, i) => ({ h: 8 + Math.round(68 * Math.abs(Math.sin((s.seg + 1) * 1.7 + i * 0.9) * Math.cos(i * 0.37 + s.seg))) })),
+      micAria: s.mic ? 'true' : 'false', camAria: s.cam ? 'true' : 'false',
+      textoMic: s.mic ? 'Desligar microfone' : 'Ligar microfone', textoCam: s.cam ? 'Desligar câmera' : 'Ligar câmera',
+      alternarMic: () => this.setState({ mic: !s.mic }), alternarCam: () => this.setState({ cam: !s.cam }),
+      ondaBarras: Array.from({ length: 10 }, (_, i) => i >= Math.round(k * 10 / 12) ? { h: 12 + Math.round(48 * Math.abs(Math.sin(s.prep * 1.3 + i * 0.8))), o: '1' } : { h: 6, o: '0.15' }),
+      ondaLinhas: [150, 124, 140, 100, 80].map((w, i) => ({ w: Math.round(w * Math.min(1, Math.max(0, (k - i * 2) / 3))), o: k > i * 2 ? '1' : '0' })),
+      textoPreparo: k < 7 ? 'Transcrevendo a consulta…' : 'Escrevendo os documentos…',
+      docs: ['nota', 'receita', 'exame', 'transcricao'].map((id) => ({ nome: T[id][0], atual: s.doc === id ? 'true' : 'false', abrir: () => this.setState({ doc: id, copiado: false }) })),
+      docTexto: (T[s.doc] || T.nota)[1]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Ambiance, abertura</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/filete/tokens.css">
+<link rel="stylesheet" href="ds/filete/components/bundle.css">
+<script src="ds/filete/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+:root{--acento:oklch(50% 0.17 15);--acento-cursor:#8f1c34;--acento-toque:#751429;--acento-suave:#fceeee;--acento-linha:#e8b5b8;--acento-coluna:#fcf5f5;--cone:rgba(175,40,67,0.13);--cone-base:rgba(175,40,67,0.07);--brilho-fio:0 0 4px #af2843a6;--foco:0 0 0 1px #af284380}
+.am-viva span{transition:height .4s ease,width .4s ease,opacity .4s ease}
+.am-sug{display:flex;align-items:center;gap:14px;padding:14px 16px;border:0;border-bottom:1px solid var(--zinco-100);background:none;color:var(--tinta);text-decoration:none}
+.am-sug:hover{background:var(--acento-suave)}
+.am-sug:focus-visible{outline:2px solid var(--acento);outline-offset:-2px}
+.am-mic{display:grid;place-items:center;width:72px;height:72px;border:0;border-radius:999px;background:var(--acento);color:#fff;cursor:pointer;box-shadow:0 0 0 10px var(--acento-suave)}
+.am-mic:hover{background:var(--acento-cursor)}
+.am-mic:focus-visible{outline:2px solid var(--acento);outline-offset:14px}
+.am-mic svg{width:26px;height:26px}
+@media (prefers-reduced-motion: reduce){.am-viva span{transition:none}}
+</style>
+</helmet>
+<div class="ft-pagina" style="min-height: 100vh; display: flex; flex-direction: column; font-family: var(--font-texto); color: var(--tinta);">
+<div class="ft-luz ft-refletor" aria-hidden="true"></div>
+<div class="ft-luz ft-cone" aria-hidden="true"></div>
+<header class="ft-barra" style="position: relative; z-index: 3;">
+  <span class="ft-marca-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 10v4M6 7v10M9 9v6M12 11v2"/><path d="M15 8h6M15 12h6M15 16h4"/></svg></span>
+  <span class="ft-marca">Ambiance</span>
+  <span class="ft-espaco"></span>
+  <a class="ft-btn discreto pequeno" href="Main.dc.html" style="text-decoration: none;">Consultas de hoje</a>
+  <span class="ft-ini p" aria-label="Dr. Gustavo">GM</span>
+</header>
+
+<main style="position: relative; z-index: 1; flex: 1; width: 100%; max-width: 760px; margin: 0 auto; padding: 64px 24px 56px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center;">
+  <div class="am-viva" style="display: flex; align-items: center; gap: 26px; height: 168px;" aria-hidden="true">
+    <div style="display: flex; align-items: center; gap: 14px;">
+      <sc-for list="{{ barras }}" as="b" hint-placeholder-count="4"><span style="display: block; width: 16px; border-radius: 8px; background: var(--acento); height: {{ b.h }}px;"></span></sc-for>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 18px;">
+      <sc-for list="{{ linhas }}" as="l" hint-placeholder-count="3"><span style="display: block; height: 16px; border-radius: 8px; background: var(--acento); width: {{ l.w }}px; opacity: {{ l.o }};"></span></sc-for>
+    </div>
+  </div>
+
+  <div aria-live="polite" style="margin-top: 36px; min-height: 120px; display: grid; gap: 10px; text-align: center;">
+    <p style="margin: 0; font: 300 34px/1.25 var(--font-titulo); letter-spacing: -0.04em; text-wrap: balance;">{{ fala }}</p>
+    <p style="margin: 0; font-size: 15px; color: var(--tinta-apagada);">{{ apoio }}</p>
+  </div>
+
+  <div style="margin-top: 20px; display: grid; justify-items: center; gap: 22px;">
+    <button class="am-mic" aria-label="{{ textoMic }}" aria-pressed="{{ ouvindoAria }}" onClick="{{ falar }}"><span class="ft-ic-slot" data-icone="mic"></span></button>
+    <span style="font: 400 12px var(--font-enfase); color: var(--tinta-apagada);">{{ textoMic }}</span>
+  </div>
+
+  <section aria-label="Sugestões para agora" style="width: 100%; margin-top: 48px; border-top: 1px solid var(--linha);">
+    <a class="am-sug" href="Main.dc.html"><span class="ft-ini">MA</span><span style="flex: 1; display: grid; gap: 2px;"><b style="font: 500 15px/1.3 var(--font-cartao);">Deixar a Marina entrar</b><span style="font-size: 13px; color: var(--tinta-apagada);">Está na sala de espera desde 10:28.</span></span><span class="ft-ic-slot" data-icone="prox" style="color: var(--zinco-400);"></span></a>
+    <a class="am-sug" href="Main.dc.html"><span class="ft-ini">RC</span><span style="flex: 1; display: grid; gap: 2px;"><b style="font: 500 15px/1.3 var(--font-cartao);">Mandar o link da sala ao Rafael</b><span style="font-size: 13px; color: var(--tinta-apagada);">Teleconsulta às 14:00. Ainda não abriu o link.</span></span><span class="ft-ic-slot" data-icone="prox" style="color: var(--zinco-400);"></span></a>
+    <a class="am-sug" href="Main.dc.html"><span class="ft-ini">AR</span><span style="flex: 1; display: grid; gap: 2px;"><b style="font: 500 15px/1.3 var(--font-cartao);">Revisar a receita da Ana</b><span style="font-size: 13px; color: var(--tinta-apagada);">Documentos da consulta das 8:00 prontos.</span></span><span class="ft-ic-slot" data-icone="prox" style="color: var(--zinco-400);"></span></a>
+  </section>
+</main>
+<div class="ft-luz ft-cone-base" aria-hidden="true"></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { t: 0, passo: 0 }; }
+  componentDidMount() {
+    this.icones();
+    this.r = setInterval(() => {
+      const s = this.state;
+      const avanca = s.passo > 0 && s.passo < 3 && s.t % 6 === 5;
+      this.setState({ t: s.t + 1, passo: avanca ? s.passo + 1 : s.passo });
+    }, 420);
+  }
+  componentDidUpdate() { this.icones(); }
+  componentWillUnmount() { clearInterval(this.r); }
+  icones() { try { window.Filete && window.Filete.preencherIcones && window.Filete.preencherIcones(); } catch (e) {} }
+  renderVals() {
+    const { t, passo } = this.state;
+    const ouvindo = passo === 1;
+    const falando = passo === 2;
+    const amp = ouvindo ? 1 : falando ? 0.3 : 0.4;
+    const barras = [0, 1, 2, 3].map((i) => ({ h: Math.round(34 + 120 * amp * Math.abs(Math.sin(t * 0.9 + i * 1.3))) }));
+    const linhas = [104, 104, 68].map((w, i) => ({ w: falando ? Math.round(w * (0.5 + 0.5 * Math.abs(Math.sin(t * 0.8 + i)))) : w, o: ouvindo ? '0.4' : '1' }));
+    const textos = [
+      ['Boa noite, Dr. Gustavo.', 'A Marina já está na sala de espera.'],
+      ['Estou ouvindo.', 'Quem está esperando?'],
+      ['A Marina está na sala de espera desde 10:28.', 'Quer que eu deixe ela entrar e comece a gravação?'],
+      ['A Marina entrou. Estou gravando.', 'Quando precisar, me chame no botão do canto.']
+    ];
+    const [fala, apoio] = textos[passo];
+    return {
+      barras, linhas, fala, apoio,
+      ouvindoAria: ouvindo ? 'true' : 'false',
+      textoMic: ouvindo ? 'Ouvindo' : 'Toque para falar',
+      falar: () => this.setState({ passo: passo === 0 || passo === 3 ? 1 : passo, t: 0 })
+    };
+  }
+}
+</script>
+</body>
+</html>

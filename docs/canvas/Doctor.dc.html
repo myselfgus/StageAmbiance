@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Aba Ambiance no DR Doctor</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/filete/tokens.css">
+<link rel="stylesheet" href="ds/filete/components/bundle.css">
+<script src="ds/filete/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.am-escuro .ft-btn{background:#27272a;color:#fafafa;box-shadow:inset 0 0 0 1px #3f3f46}
+</style>
+</helmet>
+<div class="ft-pagina" style="height: 100vh; min-height: 860px; display: flex; flex-direction: column; font-family: var(--font-texto); color: var(--tinta);">
+<div class="ft-luz ft-refletor" aria-hidden="true"></div>
+<div class="ft-luz ft-cone" aria-hidden="true"></div>
+<header class="ft-barra" style="position: relative; z-index: 3; flex: none;">
+  <a class="ft-marca"><span class="marca-dr">Dr.</span> Gustavo Mendes e Silva</a>
+  <span class="ft-espaco"></span>
+  <button class="ft-ic" aria-label="Arquivos"><span class="ft-ic-slot" data-icone="pasta"></span></button>
+  <button class="ft-ic" aria-label="Conversas"><span class="ft-ic-slot" data-icone="conversas"></span></button>
+  <span class="ft-ini p">GM</span>
+</header>
+<div style="flex: 1; min-height: 0; display: flex; flex-wrap: wrap; position: relative; z-index: 1;">
+  <nav class="ft-coluna" aria-label="Pacientes" style="flex: 1 1 240px; max-width: 270px; padding: 16px 12px; gap: 4px;">
+    <label class="ft-busca" style="margin-bottom: 10px;"><span class="ft-ic-slot" data-icone="buscar"></span><input placeholder="Buscar paciente" aria-label="Buscar paciente"></label>
+    <span class="ft-coluna-cab" style="padding: 4px 6px 8px;">Hoje</span>
+    <button class="ft-pessoa"><span class="ft-ini">AR</span><span><b>Ana Ribeiro</b><small>08:00, presencial</small></span></button>
+    <button class="ft-pessoa" aria-current="true"><span class="ft-ini">MA</span><span><b>Marina Alves</b><small>10:30, teleconsulta</small></span></button>
+    <button class="ft-pessoa"><span class="ft-ini">RC</span><span><b>Rafael Costa</b><small>14:00, teleconsulta</small></span></button>
+    <button class="ft-pessoa"><span class="ft-ini">HD</span><span><b>Helena Duarte</b><small>16:30, presencial</small></span></button>
+  </nav>
+
+  <main style="flex: 999 1 380px; min-width: 0; display: flex; flex-direction: column; border-right: 1px solid var(--linha);">
+    <div style="flex: 1; padding: 28px clamp(16px, 3vw, 36px); display: flex; flex-direction: column; gap: 14px; max-width: 44rem; width: 100%; margin: 0 auto; box-sizing: border-box;">
+      <div class="ft-msg usuario">Abre a sala da Marina.</div>
+      <div class="ft-msg agente"><p>Abri a sala no Ambiance, aqui ao lado. A Marina entrou às 10:31.</p></div>
+    </div>
+    <div style="padding: 12px clamp(16px, 3vw, 36px) 18px; max-width: 44rem; width: 100%; margin: 0 auto; box-sizing: border-box;">
+      <div class="ft-caixa" style="box-shadow: inset 0 0 0 1px var(--linha), var(--sombra-1);">
+        <textarea rows="2" aria-label="Mensagem" placeholder="Escreva uma mensagem"></textarea>
+        <div class="ft-caixa-linha"><button class="ft-btn discreto icone" aria-label="Anexar"><span class="ft-ic-slot" data-icone="anexo"></span></button><span class="ft-espaco"></span><button class="ft-btn principal ft-enviar" aria-label="Enviar"><span class="ft-ic-slot" data-icone="enviar"></span></button></div>
+      </div>
+    </div>
+  </main>
+
+  <aside aria-label="Painel ao lado da conversa" style="--acento: oklch(50% 0.17 15); --acento-cursor: #8f1c34; --acento-toque: #751429; --acento-suave: #fceeee; --acento-linha: #e8b5b8; --sobre-acento: #ffffff; --foco: 0 0 0 1px #af284380; flex: 1 1 440px; max-width: 500px; min-width: 0; display: flex; flex-direction: column;">
+    <div class="ft-abas" role="tablist" style="padding: 0 18px;">
+      <button class="ft-aba" role="tab" aria-selected="false">Agenda</button>
+      <button class="ft-aba" role="tab" aria-selected="true" style="display: inline-flex; align-items: center; gap: 6px;"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="oklch(50% 0.17 15)" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 10v4M6 7v10M9 9v6M12 11v2"/><path d="M15 8h6M15 12h6M15 16h4"/></svg>Ambiance</button>
+      <button class="ft-aba" role="tab" aria-selected="false">Apoteca</button>
+    </div>
+    <div style="flex: 1; min-height: 0; overflow: auto; padding: 18px; display: flex; flex-direction: column; gap: 14px;">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <span style="flex: 1; display: grid; gap: 2px;"><span style="font: 500 16px/1.3 var(--font-cartao);">Marina Alves</span><span style="font-size: 13px; color: var(--tinta-apagada);">Hoje às 10:30, teleconsulta</span></span>
+        <span class="ft-vivo"><span class="ft-ponto"></span><span style="font-family: var(--font-numero);">18:42</span></span>
+      </div>
+      <div class="am-escuro" style="border-radius: var(--raio-cartao); background: var(--zinco-900); overflow: hidden;">
+        <div style="position: relative; aspect-ratio: 16 / 10; display: grid; place-items: center;">
+          <span class="ft-ini g" style="width: 72px; height: 72px; font-size: 22px;">MA</span>
+          <span style="position: absolute; left: 12px; bottom: 10px; color: #fafafa; font: 500 13px var(--font-cartao);">Marina Alves</span>
+          <div style="position: absolute; right: 10px; bottom: 10px; width: 112px; height: 70px; border-radius: 10px; background: #3f3f46; display: grid; place-items: center; color: #fafafa; font: 500 12px var(--font-cartao); box-shadow: 0 0 0 1px rgba(255,255,255,0.16);">Você</div>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 10px; border-top: 1px solid #27272a;">
+          <button class="ft-btn icone pequeno" aria-label="Microfone"><span class="ft-ic-slot" data-icone="mic"></span></button>
+          <button class="ft-btn icone pequeno" aria-label="Câmera"><span class="ft-ic-slot" data-icone="tele"></span></button>
+          <button class="ft-btn icone pequeno" aria-label="Apresentar tela"><span class="ft-ic-slot" data-icone="abrir"></span></button>
+          <button class="ft-btn icone pequeno" aria-label="Janela flutuante"><span class="ft-ic-slot" data-icone="expandir"></span></button>
+          <button class="ft-btn pequeno" style="background: var(--acento); color: var(--sobre-acento); box-shadow: none;"><span class="ft-ic-slot" data-icone="parar"></span>Encerrar para todos</button>
+        </div>
+      </div>
+      <div class="ft-abas" role="tablist">
+        <button class="ft-aba" role="tab" aria-selected="true">Notas</button>
+        <button class="ft-aba" role="tab" aria-selected="false">Mensagens</button>
+      </div>
+      <div class="ft-caixa" style="box-shadow: inset 0 0 0 1px var(--linha);">
+        <textarea aria-label="Notas da sessão" style="min-height: 140px;">Manter a sertralina. Pedir exames antes do retorno. Retorno em quatro semanas.</textarea>
+      </div>
+      <span class="ft-legenda">A Marina também vê estas notas. Ao encerrar, a transcrição e os documentos aparecem nesta aba.</span>
+    </div>
+  </aside>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+  componentDidMount() { setTimeout(() => { try { window.Filete && window.Filete.preencherIcones(); } catch (e) {} }, 0); }
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ambiance</title>
+<style>
+/* Cartão do Ambiance dentro do Claude (docs/canvas/Claude.dc.html). Tudo embutido: o app não carrega nada de fora. */
+:root{
+  --acento:oklch(50% 0.17 15);--acento-cursor:#8f1c34;--acento-toque:#751429;--acento-suave:#fceeee;--acento-linha:#e8b5b8;
+  --sobre-acento:#fff;--branco:#fff;--tinta:#0a0a0a;--tinta-apagada:#52525b;--linha:#e4e4e7;--zinco-50:#fafafa;--zinco-100:#f4f4f5;
+  --ao-vivo:#dc2626;--raio-janela:20px;--raio-cartao:16px;--raio-controle:12px;
+  --fonte:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --acento:oklch(72% 0.14 15);--acento-cursor:oklch(78% 0.12 15);--acento-toque:oklch(66% 0.15 15);--acento-suave:#3b1219;--acento-linha:#7a2635;
+  --sobre-acento:#18181b;--branco:#18181b;--tinta:#fafafa;--tinta-apagada:#a1a1aa;--linha:#3f3f46;--zinco-50:#27272a;--zinco-100:#27272a;--ao-vivo:#f87171;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --acento:oklch(72% 0.14 15);--acento-cursor:oklch(78% 0.12 15);--acento-toque:oklch(66% 0.15 15);--acento-suave:#3b1219;--acento-linha:#7a2635;
+  --sobre-acento:#18181b;--branco:#18181b;--tinta:#fafafa;--tinta-apagada:#a1a1aa;--linha:#3f3f46;--zinco-50:#27272a;--zinco-100:#27272a;--ao-vivo:#f87171;
+  color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:transparent;color:var(--tinta);font:400 15px/1.5 var(--fonte)}
+button{font-family:inherit}
+.cartao{background:var(--branco);border:1px solid var(--linha);border-radius:var(--raio-janela);overflow:hidden}
+.topo{display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid var(--zinco-100)}
+.topo svg{color:var(--acento);flex:none}
+.marca{flex:1;font-size:17px;font-weight:300;letter-spacing:-0.03em}
+.link{border:0;background:none;padding:4px 0;color:var(--acento);font:500 12px/1 var(--fonte);cursor:pointer}
+.link:hover{text-decoration:underline}
+.corpo{padding:18px 20px;display:flex;flex-direction:column;gap:16px}
+.paciente{display:flex;align-items:center;gap:12px}
+.ini{display:inline-grid;place-items:center;flex:none;width:36px;height:36px;border-radius:999px;background:var(--acento-suave);
+  box-shadow:0 0 0 1px var(--acento-linha);color:var(--acento);font:500 12px/1 var(--fonte)}
+.nome{flex:1;display:grid;gap:2px;min-width:0}
+.nome b{font:500 16px/1.3 var(--fonte);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nome span{font-size:13px;color:var(--tinta-apagada)}
+.vivo{display:inline-flex;align-items:center;gap:8px;color:var(--ao-vivo);font:500 12px/1 var(--fonte);font-variant-numeric:tabular-nums}
+.ponto{width:7px;height:7px;border-radius:999px;background:var(--ao-vivo);animation:anel 1.6s ease-out infinite}
+@keyframes anel{0%{box-shadow:0 0 0 0 rgba(220,38,38,.55)}70%{box-shadow:0 0 0 6px rgba(220,38,38,0)}100%{box-shadow:0 0 0 0 rgba(220,38,38,0)}}
+.onda{display:flex;align-items:center;gap:4px;height:56px}
+.onda span{flex:1;border-radius:3px;background:var(--acento);height:12px;animation:onda 1.4s ease-in-out infinite alternate}
+@keyframes onda{0%{height:8px}100%{height:var(--h,40px)}}
+.preparo{display:flex;align-items:center;gap:20px}
+.prep-vis{display:flex;align-items:center;gap:18px;height:56px;flex:none}
+.barras{display:flex;align-items:center;gap:4px}
+.barras span{display:block;width:4px;border-radius:2px;background:var(--acento);height:var(--h,10px);transition:height .5s ease,opacity .5s ease;
+  animation:onda 1.1s ease-in-out infinite alternate}
+.linhas{display:flex;flex-direction:column;gap:7px}
+.linhas span{display:block;height:4px;border-radius:2px;background:var(--acento);width:0;opacity:0;transition:width .6s ease,opacity .6s ease}
+.escrevendo .barras span{opacity:.15;height:4px;animation:none}
+.escrevendo .linhas span{opacity:1;width:var(--w)}
+.escrevendo .linhas span:nth-child(odd){animation:linha 1.6s ease-in-out infinite alternate}
+@keyframes linha{0%{opacity:.55}100%{opacity:1}}
+.texto-prep{font:500 15px/1.3 var(--fonte)}
+.abas{display:flex;gap:8px;flex-wrap:wrap}
+.aba{flex:none;height:32px;padding:0 12px;border:1px solid var(--linha);border-radius:999px;background:var(--branco);font:500 13px var(--fonte);
+  color:var(--tinta);cursor:pointer}
+.aba[aria-selected="true"]{border-color:var(--acento-linha);background:var(--acento-suave);color:var(--acento)}
+.doc{white-space:pre-line;font-size:14px;line-height:1.6;max-height:260px;overflow:auto;padding:14px 16px;border-radius:var(--raio-cartao);
+  background:var(--zinco-50)}
+.acoes{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:32px;padding:0 12px;border:0;border-radius:var(--raio-controle);
+  font:400 12px/1 var(--fonte);letter-spacing:.01em;color:var(--tinta);background:transparent;cursor:pointer;white-space:nowrap;
+  transition:background-color .15s,box-shadow .15s,color .15s}
+.btn svg{width:16px;height:16px}
+.btn.grande{height:40px;padding:0 14px}
+.btn.principal{background:var(--acento);color:var(--sobre-acento);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+.btn.principal:hover{background:var(--acento-cursor)}
+.btn.principal:active{background:var(--acento-toque)}
+.btn.discreto:hover{background:rgba(127,127,140,.12)}
+.btn:focus-visible,.aba:focus-visible,.link:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
+.nota{margin:0;font-size:14px;color:var(--tinta-apagada)}
+.aviso{margin:0;font-size:13px;padding:10px 12px;border-radius:12px;background:var(--acento-suave);border:1px solid var(--acento-linha)}
+.vazio{padding:18px 20px;color:var(--tinta-apagada);font-size:14px}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){
+  .ponto,.onda span,.barras span,.escrevendo .linhas span{animation:none}
+  .onda span{height:var(--h,24px)}
+  .barras span,.linhas span{transition:none}
+  .escrevendo .barras span{height:4px}
+}
+</style>
+</head>
+<body>
+<main id="raiz"><div class="cartao"><div class="vazio">Abrindo a consulta…</div></div></main>
+<p id="anuncio" class="oculto" aria-live="polite"></p>
+<!--APP-->
+</body>
+</html>

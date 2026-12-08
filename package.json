@@ -1,0 +1,38 @@
+{
+  "name": "s-ambiance",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:ui": "node scripts/build-ui.mjs",
+    "build": "npm run build:ui && wrangler deploy --dry-run --outdir dist",
+    "dev": "npm run build:ui && wrangler dev",
+    "deploy": "npm run build:ui && wrangler deploy",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p ui/tsconfig.json && tsc --noEmit -p ui-mcp/tsconfig.json && tsc --noEmit -p ui-paciente/tsconfig.json",
+    "test": "vitest run",
+    "check": "npm run typecheck && npm run test && npm run build"
+  },
+  "dependencies": {
+    "@ai-sdk/google": "4.0.133",
+    "@cloudflare/realtimekit-ui": "2.2.0",
+    "@cloudflare/workers-oauth-provider": "1.4.0",
+    "@modelcontextprotocol/client": "2.4.0",
+    "@modelcontextprotocol/ext-apps": "2.0.4",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@modelcontextprotocol/server": "2.4.0",
+    "agents": "0.35.0",
+    "ai": "7.1.1",
+    "workers-ai-provider": "4.0.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/realtimekit": "2.2.0",
+    "@cloudflare/realtimekit-noise-cancellation": "0.1.1",
+    "@cloudflare/realtimekit-virtual-background": "0.0.3",
+    "@cloudflare/workers-types": "5.20261203.1",
+    "esbuild": "0.28.2",
+    "typescript": "5.9.3",
+    "vitest": "4.1.12",
+    "wrangler": "4.171.0"
+  }
+}

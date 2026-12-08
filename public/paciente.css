@@ -1,0 +1,157 @@
+/* Tela do paciente: aba "Consulta" do dr-clientes (docs/canvas/Clientes.dc.html), por cima do Filete.
+   Acento rubi do Ambiance. Mobile first: a aba tem ~420-480 px; no celular é a tela inteira. */
+
+:root {
+  --acento: oklch(50% 0.17 15);
+  --acento-cursor: #8f1c34;
+  --acento-toque: #751429;
+  --acento-suave: #fceeee;
+  --acento-linha: #e8b5b8;
+  --acento-coluna: #fcf5f5;
+  --sobre-acento: #ffffff;
+  --fio-1: var(--acento);
+  --fio-2: var(--acento);
+  --fio-3: var(--acento);
+  --cone: rgba(175, 40, 67, 0.13);
+  --cone-base: rgba(175, 40, 67, 0.07);
+  --brilho-fio: 0 0 4px #af2843a6;
+  --brilho-fio-celular: 0 0 2px #af284380;
+  --foco: 0 0 0 1px #af284380;
+}
+
+[hidden] { display: none !important; }
+
+html, body { min-height: 100%; }
+body { margin: 0; background: var(--branco); color: var(--tinta); font-family: var(--font-texto); -webkit-text-size-adjust: 100%; }
+
+:where(button, a, select, [tabindex]):focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+.pc-quadro :where(button, a):focus-visible { outline-color: #fecdd3; }
+/* O título recebe o foco por código (troca de etapa) só para leitores de tela: sem contorno. */
+.pc-titulo:focus, .pc-titulo:focus-visible { outline: none; }
+.ft-btn:disabled { opacity: 0.6; cursor: default; }
+
+.pc-so-leitor { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ---------- Coluna ---------- */
+.pc {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 22px 18px calc(22px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.pc-cab { display: grid; gap: 4px; }
+.pc-titulo { margin: 0; font: 400 24px/1.2 var(--font-titulo); letter-spacing: -0.04em; color: var(--tinta); }
+.pc-sub { margin: 0; font-size: 14px; line-height: 1.45; color: var(--tinta-apagada); max-width: 40ch; }
+.pc-corpo { display: contents; }
+.pc-pilha { display: flex; flex-direction: column; gap: 16px; }
+.pc-erro:empty { display: none; }
+.pc-legenda { margin: 0; font-size: 12px; line-height: 1.5; }
+.pc-apagado { margin: 0; font-size: 14px; color: var(--tinta-apagada); }
+
+/* ---------- Quadro de vídeo ---------- */
+.pc-quadro {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--raio-cartao);
+  background: var(--zinco-900);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  isolation: isolate;
+}
+.pc-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: var(--zinco-900); }
+.pc-espelho { transform: scaleX(-1); }
+.pc-ini { width: 72px; height: 72px; font-size: 22px; position: relative; z-index: 1; }
+/* Fora da sala o quadro fica mais baixo: só o médico e a situação. */
+.pc-quadro-quieto { aspect-ratio: 16 / 7; }
+.pc-rotulo-video {
+  position: absolute; z-index: 2; left: 12px; bottom: 10px;
+  display: inline-flex; align-items: center; gap: 6px;
+  color: #fafafa; font: 500 13px var(--font-cartao);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+.pc-ponto-quadro { background: var(--zinco-400); }
+.pc-ponto-quadro.ambar { background: var(--sinal-ambar); }
+.pc-sem-camera, .pc-esperando { position: relative; z-index: 1; color: #d4d4d8; font: 400 14px var(--font-cartao); }
+.pc-esperando { position: absolute; left: 0; right: 0; bottom: 38%; text-align: center; transform: translateY(64px); }
+
+/* Nível do microfone: quatro barras, verdes quando há som. */
+.pc-nivel { position: absolute; z-index: 2; right: 12px; bottom: 12px; display: flex; align-items: flex-end; gap: 3px; height: 20px; }
+.pc-nivel span { width: 4px; border-radius: 2px; background: #52525b; transition: background-color 80ms linear; }
+.pc-nivel span.aceso { background: var(--sinal-verde); }
+
+.pc-previa-erro {
+  position: absolute; z-index: 3; inset: 0; padding: 20px;
+  display: grid; place-content: center; justify-items: center; gap: 12px; text-align: center;
+  color: #fafafa; font: 400 14px/1.45 var(--font-cartao);
+}
+.pc-previa-erro-txt { max-width: 32ch; }
+
+/* Selo "Gravando" (o único movimento da tela: o anel do ponto ao vivo). */
+.pc-selo {
+  position: absolute; z-index: 2; left: 12px; top: 12px;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 10px; border-radius: var(--raio-pilula);
+  background: rgba(24, 24, 27, 0.6); color: #fafafa; font: 500 12px var(--font-enfase);
+}
+.pc-ponto-vivo { background: var(--ao-vivo); box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.55); }
+@media (prefers-reduced-motion: no-preference) {
+  .pc-ponto-vivo { animation: pc-vivo 1.8s ease-out infinite; }
+}
+@keyframes pc-vivo { to { box-shadow: var(--anel-vivo); } }
+
+/* Você, pequeno, no canto. */
+.pc-eu {
+  position: absolute; z-index: 2; right: 10px; bottom: 10px;
+  width: 96px; height: 64px; border-radius: 10px; overflow: hidden;
+  background: #3f3f46; display: grid; place-items: center;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+.pc-eu-sem { color: #fafafa; font: 500 12px var(--font-cartao); }
+.pc-eu-rotulo { position: absolute; left: 6px; bottom: 4px; color: #fafafa; font: 500 10px var(--font-cartao); text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6); }
+.pc-eu .pc-video:not([hidden]) ~ .pc-eu-rotulo { display: block; }
+.pc-eu .pc-video[hidden] ~ .pc-eu-rotulo { display: none; }
+.pc-som { position: absolute; z-index: 3; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+
+/* ---------- Controles ---------- */
+.pc-rotulo { font-size: 12px; }
+.pc-sel { width: 100%; font-size: 14px; }
+.pc-par { display: flex; gap: 8px; }
+.pc-cheio { flex: 1; min-width: 0; }
+.pc-grande { height: 48px; font-size: 14px; width: 100%; box-sizing: border-box; text-decoration: none; }
+.pc-desfoque { display: grid; gap: 6px; }
+.pc-desfoque .ft-btn { justify-self: start; }
+.pc-nota { margin: 0; }
+.ft-btn.contorno[aria-pressed="true"] { background: var(--acento-suave); color: var(--acento); box-shadow: inset 0 0 0 1px var(--acento-linha); }
+.ft-btn.contorno[aria-pressed="true"]:hover { background: #f9e3e4; }
+.pc-par .ft-btn[aria-pressed="false"] { color: var(--tinta-apagada); }
+.pc-tentar { background: #fafafa; }
+.pc-cartao { padding-left: 18px; }
+
+/* Avisos curtos (ui/dom.ts: avisar). */
+.am-avisos { position: fixed; z-index: 30; left: 0; right: 0; bottom: calc(16px + env(safe-area-inset-bottom)); display: grid; justify-items: center; padding: 0 16px; pointer-events: none; }
+.am-aviso { pointer-events: auto; max-width: 30rem; font-size: 13px; line-height: 1.4; padding-right: 16px; }
+.am-aviso.erro { box-shadow: inset 0 0 0 1px var(--acento-linha), var(--sombra-flutuante); }
+
+/* ---------- Celular e quadro estreito ---------- */
+@media (max-width: 767px) {
+  .pc-sel { font-size: 16px; }
+}
+
+/* Na sala, em tela alta e estreita (celular inteiro), o vídeo do médico ocupa mais altura. */
+@media (max-width: 600px) and (min-aspect-ratio: 1/10) and (max-aspect-ratio: 3/4) {
+  .pc[data-etapa="sala"] .pc-quadro { aspect-ratio: auto; height: clamp(260px, 58dvh, 640px); }
+  .pc[data-etapa="sala"] .pc-eu { width: 88px; height: 118px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pc-nivel span { transition: none; }
+}
+
+/* Sala pronta da Cloudflare (rtk-meeting), a mesma do dr-teleconsulta. */
+.pc-palco-pronto { position: relative; width: 100%; height: min(72vh, 680px); min-height: 420px; border-radius: 14px; overflow: hidden; background: #fff; }
+.pc-palco-pronto rtk-meeting { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }

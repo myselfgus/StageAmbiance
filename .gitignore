@@ -1,0 +1,8 @@
+node_modules
+dist
+.wrangler
+public/app.js
+public/app.js.map
+.dev.vars
+public/paciente.js
+public/paciente.js.map

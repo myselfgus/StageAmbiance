@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Aba Ambiance no DR Clientes</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/filete/tokens.css">
+<link rel="stylesheet" href="ds/filete/components/bundle.css">
+<script src="ds/filete/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+:root{--acento:oklch(50% 0.17 268);--acento-cursor:#2e469f;--acento-toque:#243881;--acento-suave:#ecf0fb;--acento-linha:#afc0ec;--acento-coluna:#f1f4fa;--cone:rgba(58,88,195,0.13);--cone-base:rgba(58,88,195,0.07);--brilho-fio:0 0 4px #3a58c3a6;--foco:0 0 0 1px #3a58c380}
+</style>
+</helmet>
+<div class="ft-pagina" style="height: 100vh; min-height: 860px; display: flex; flex-direction: column; font-family: var(--font-texto); color: var(--tinta);">
+<div class="ft-luz ft-refletor" aria-hidden="true"></div>
+<div class="ft-luz ft-cone" aria-hidden="true"></div>
+<header class="ft-barra" style="position: relative; z-index: 3; flex: none;">
+  <a class="ft-marca"><span class="marca-dr">Dr.</span> Gustavo Mendes e Silva</a>
+  <span class="ft-espaco"></span>
+  <button class="ft-ic" aria-label="Conversas"><span class="ft-ic-slot" data-icone="conversas"></span></button>
+  <span class="ft-ini p">MA</span>
+</header>
+<div style="flex: 1; min-height: 0; display: flex; flex-wrap: wrap; position: relative; z-index: 1;">
+  <nav class="ft-coluna" aria-label="Seu caso" style="flex: 1 1 220px; max-width: 250px; padding: 18px 14px; gap: 6px;">
+    <span class="ft-coluna-cab" style="padding: 0 4px 8px;">Seu caso</span>
+    <button class="ft-menu-item"><span class="ft-ic-slot" data-icone="agenda"></span>Consultas</button>
+    <button class="ft-menu-item"><span class="ft-ic-slot" data-icone="receita"></span>Receitas</button>
+    <button class="ft-menu-item"><span class="ft-ic-slot" data-icone="documento"></span>Documentos</button>
+    <button class="ft-menu-item"><span class="ft-ic-slot" data-icone="pagamentos"></span>Pagamentos</button>
+  </nav>
+
+  <main style="flex: 999 1 380px; min-width: 0; display: flex; flex-direction: column; border-right: 1px solid var(--linha);">
+    <div style="flex: 1; padding: 28px clamp(16px, 3vw, 36px); display: flex; flex-direction: column; gap: 14px; max-width: 44rem; width: 100%; margin: 0 auto; box-sizing: border-box;">
+      <div class="ft-msg usuario">Já posso entrar na consulta?</div>
+      <div class="ft-msg agente"><p>Pode. O Dr. Gustavo abriu a sala; ela está aqui ao lado.</p></div>
+    </div>
+    <div style="padding: 12px clamp(16px, 3vw, 36px) 18px; max-width: 44rem; width: 100%; margin: 0 auto; box-sizing: border-box;">
+      <div class="ft-caixa" style="box-shadow: inset 0 0 0 1px var(--linha), var(--sombra-1);">
+        <textarea rows="2" aria-label="Mensagem" placeholder="Escreva uma mensagem"></textarea>
+        <div class="ft-caixa-linha"><span class="ft-espaco"></span><button class="ft-btn principal ft-enviar" aria-label="Enviar"><span class="ft-ic-slot" data-icone="enviar"></span></button></div>
+      </div>
+    </div>
+  </main>
+
+  <aside aria-label="Painel ao lado da conversa" style="--acento: oklch(50% 0.17 15); --acento-cursor: #8f1c34; --acento-toque: #751429; --acento-suave: #fceeee; --acento-linha: #e8b5b8; --sobre-acento: #ffffff; --foco: 0 0 0 1px #af284380; flex: 1 1 420px; max-width: 480px; min-width: 0; display: flex; flex-direction: column;">
+    <div class="ft-abas" role="tablist" style="padding: 0 18px;">
+      <button class="ft-aba" role="tab" aria-selected="true" style="display: inline-flex; align-items: center; gap: 6px;"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="oklch(50% 0.17 15)" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 10v4M6 7v10M9 9v6M12 11v2"/><path d="M15 8h6M15 12h6M15 16h4"/></svg>Consulta</button>
+      <button class="ft-aba" role="tab" aria-selected="false">Leitura do caso</button>
+    </div>
+    <div style="flex: 1; min-height: 0; overflow: auto; padding: 22px 18px; display: flex; flex-direction: column; gap: 16px;">
+      <div style="display: grid; gap: 4px;">
+        <span style="font: 400 24px/1.2 var(--font-titulo); letter-spacing: -0.04em;">{{ titulo }}</span>
+        <span style="font-size: 14px; color: var(--tinta-apagada);">{{ subtitulo }}</span>
+      </div>
+      <div style="position: relative; aspect-ratio: 4 / 3; border-radius: var(--raio-cartao); background: var(--zinco-900); display: grid; place-items: center;">
+        <sc-if value="{{ naSala }}" hint-placeholder-val="{{ false }}"><span class="ft-ini g" style="width: 72px; height: 72px; font-size: 22px;">GM</span></sc-if>
+        <sc-if value="{{ foraDaSala }}" hint-placeholder-val="{{ true }}"><span class="ft-ini g" style="width: 72px; height: 72px; font-size: 22px;">MA</span></sc-if>
+        <span style="position: absolute; left: 12px; bottom: 10px; color: #fafafa; font: 500 13px var(--font-cartao);">{{ quemNoVideo }}</span>
+        <sc-if value="{{ naSala }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; left: 12px; top: 12px; display: flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; background: rgba(24,24,27,0.6); color: #fafafa; font: 500 12px var(--font-enfase);"><span class="ft-ponto" style="background: var(--ao-vivo);"></span>Gravando</span></sc-if>
+        <sc-if value="{{ naSala }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; right: 10px; bottom: 10px; width: 96px; height: 64px; border-radius: 10px; background: #3f3f46; display: grid; place-items: center; color: #fafafa; font: 500 12px var(--font-cartao);">Você</div></sc-if>
+        <sc-if value="{{ foraDaSala }}" hint-placeholder-val="{{ true }}"><div style="position: absolute; right: 12px; bottom: 12px; display: flex; align-items: flex-end; gap: 3px; height: 20px;" aria-hidden="true"><span style="width: 4px; height: 6px; border-radius: 2px; background: var(--sinal-verde);"></span><span style="width: 4px; height: 10px; border-radius: 2px; background: var(--sinal-verde);"></span><span style="width: 4px; height: 14px; border-radius: 2px; background: var(--sinal-verde);"></span><span style="width: 4px; height: 18px; border-radius: 2px; background: #52525b;"></span></div></sc-if>
+      </div>
+      <sc-if value="{{ antes }}" hint-placeholder-val="{{ true }}">
+        <label class="ft-rotulo">Câmera<select class="ft-campo" style="font-size: 14px;"><option>Câmera do notebook</option></select></label>
+        <label class="ft-rotulo">Microfone<select class="ft-campo" style="font-size: 14px;"><option>Microfone do notebook</option></select></label>
+        <button class="ft-btn contorno" aria-pressed="false"><span class="ft-ic-slot" data-icone="imagem"></span>Desfocar o fundo</button>
+      </sc-if>
+      <div style="display: flex; gap: 8px;">
+        <button class="ft-btn contorno" style="flex: 1;" aria-pressed="true"><span class="ft-ic-slot" data-icone="mic"></span>Microfone</button>
+        <button class="ft-btn contorno" style="flex: 1;" aria-pressed="true"><span class="ft-ic-slot" data-icone="tele"></span>Câmera</button>
+      </div>
+      <sc-if value="{{ antes }}" hint-placeholder-val="{{ true }}"><button class="ft-btn principal" style="height: 48px; font-size: 14px;" onClick="{{ entrar }}"><span class="ft-ic-slot" data-icone="tele"></span>Entrar na sala</button></sc-if>
+      <sc-if value="{{ esperando }}" hint-placeholder-val="{{ false }}"><button class="ft-btn contorno" style="height: 48px; font-size: 14px;" onClick="{{ simularEntrada }}">O Dr. Gustavo deixou entrar (simular)</button></sc-if>
+      <sc-if value="{{ naSala }}" hint-placeholder-val="{{ false }}"><button class="ft-btn principal" style="height: 48px; font-size: 14px;" onClick="{{ sair }}"><span class="ft-ic-slot" data-icone="parar"></span>Sair da sala</button></sc-if>
+      <span class="ft-legenda" style="font-size: 12px; line-height: 1.5;">A consulta é gravada para o Dr. Gustavo registrar o atendimento. Os documentos que ele liberar aparecem em Documentos e Receitas.</span>
+    </div>
+  </aside>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { etapa: 'antes' }; }
+  icones() { try { window.Filete && window.Filete.preencherIcones(); } catch (e) {} }
+  componentDidMount() { setTimeout(() => this.icones(), 0); }
+  componentDidUpdate() { this.icones(); }
+  renderVals() {
+    const e = this.state.etapa;
+    return {
+      antes: e === 'antes', esperando: e === 'espera', naSala: e === 'sala', foraDaSala: e !== 'sala',
+      titulo: e === 'antes' ? 'Sua consulta de hoje' : e === 'espera' ? 'Na sala de espera' : 'Na consulta',
+      subtitulo: e === 'antes' ? '10:30, com o Dr. Gustavo. Confira a câmera e o microfone antes de entrar.' : e === 'espera' ? 'O Dr. Gustavo já sabe que você chegou e vai deixar você entrar.' : 'Com o Dr. Gustavo.',
+      quemNoVideo: e === 'sala' ? 'Dr. Gustavo' : 'Você',
+      entrar: () => this.setState({ etapa: 'espera' }),
+      simularEntrada: () => this.setState({ etapa: 'sala' }),
+      sair: () => this.setState({ etapa: 'antes' })
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+// s-ambiance: a interface única do Ambiance (gravar o ambiente, sala de vídeo, enviar gravação,
+// documentos), o AmbiAgent (agente de voz e texto do profissional) e o MCP com app.
+//
+// Domínio: ambiance.exemplo.org é hoje do dr-ambiance (custom domain). Este worker só recebe a rota
+// depois do sim do Dr. Gustavo; até lá fica sem rota (workers_dev desligado) e o login do UAE,
+// que reconhece a página pelo host, não funciona em outro endereço. Ver AGENTS.md, "Domínio".
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "s-ambiance",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "account_id": "definido-na-implantacao",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "ambiance.exemplo.org", "custom_domain": true }],
+
+  // Sem logs de invocação: a URL de cada pedido (que pode trazer nome de paciente) não vai para os
+  // logs. Ficam só os console.error em JSON, sem dado clínico.
+  // O deploy (WDW/Workers Builds) empacota a tela antes de subir: public/app.js e public/paciente.js
+  // não ficam no git.
+  "build": { "command": "node scripts/build-ui.mjs" },
+
+  "observability": { "enabled": true, "head_sampling_rate": 1, "logs": { "invocation_logs": false } },
+
+  // Tela, fontes e o Filete. run_worker_first: nada sai sem passar pelo login.
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+
+  "ai": { "binding": "AI" },
+
+  // Gemini do AmbiAgent: a mesma chave do DoctorAgent (dr-doctor).
+  "secrets_store_secrets": [
+    { "binding": "GEMINI_API_KEY", "store_id": "ceac8411b530490b9b473ad7de81f45b", "secret_name": "GEMINI_API_KEY" }
+  ],
+
+  "services": [
+    { "binding": "UAE", "service": "uae" },
+    { "binding": "AGENDA", "service": "dr-agenda", "entrypoint": "AgendaRPC" },
+    { "binding": "TELE", "service": "dr-teleconsulta", "entrypoint": "TeleconsultaRPC" },
+    { "binding": "CLIENTES", "service": "dr-clientes", "entrypoint": "ClientesRPC" },
+    { "binding": "WTM", "service": "wtm", "entrypoint": "WtmRPC" },
+    { "binding": "WTM_HTTP", "service": "wtm" },
+    { "binding": "WSM", "service": "wsm", "entrypoint": "WsmRPC" },
+    { "binding": "DOCTOR", "service": "dr-doctor", "entrypoint": "DoctorRPC" }
+  ],
+
+  "r2_buckets": [
+    // Cópia de segurança do navegador (ambiance-copia/<consulta>/<n>.webm), lida pelo SessaoWorkflow
+    // do dr-clientes, e falas ao vivo guardadas só para os agentes (ambiance-agentes/...).
+    { "binding": "COPIA", "bucket_name": "audiocalls" },
+    // Pasta dos pacientes (patients/<slug>/...): só leitura aqui. Quem escreve é o WTM e o WSM.
+    { "binding": "BUCKET", "bucket_name": "wai-bucket" }
+  ],
+
+  // Tokens do OAuth do MCP. Sem id: o wrangler cria a namespace no primeiro deploy.
+  "kv_namespaces": [{ "binding": "OAUTH_KV" }],
+
+  // Só leitura: estado da instância do SessaoWorkflow de cada consulta (o job do wtm que ela criou).
+  "workflows": [
+    { "name": "dr-clientes-sessao", "binding": "SESSAO", "class_name": "SessaoWorkflow", "script_name": "dr-clientes" }
+  ],
+
+  "durable_objects": {
+    "bindings": [
+      { "name": "AmbiAgent", "class_name": "AmbiAgent" },
+      { "name": "SalaAgent", "class_name": "SalaAgent" }
+    ]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["AmbiAgent", "SalaAgent"] }],
+
+  "vars": {
+    "TIMEZONE": "America/Sao_Paulo",
+    // Quem pode usar o Ambiance do profissional (login direto e AmbianceRPC.medico). Minúsculas,
+    // separados por vírgula. Fora da lista: 403 no login direto, erro no RPC.
+    "AMBIANCE_EMAILS": "1@exemplo.org,medico.2@example.com,medico.1@example.com",
+    // Instância do AmbiAgent do profissional: o mesmo nome do DoctorAgent no dr-doctor.
+    "PROFISSIONAL": "dr-gustavo",
+    "PROFISSIONAL_NOME": "Dr. Gustavo Mendes e Silva",
+    "PROFISSIONAL_TRATAMENTO": "Dr. Gustavo",
+    "PROFISSIONAL_INICIAIS": "GM",
+    "CLOUDFLARE_ACCOUNT_ID": "definido-na-implantacao",
+    "RTK_APP_ID": "e3ef9861-bf35-41bd-aa06-a36f0a86ad86",
+    "PRESET_MEDICO": "Monochro",
+    "PRESET_PACIENTE": "Monochro_patient",
+    // Presets do Ambiance no app Voither (criados em 06/12/2026, tema rubi, transcrição ligada para os
+    // agentes): Ambiance_voz (Voice, médico em "Gravar o ambiente"), Ambiance_video (sala de vídeo do
+    // médico), Ambiance_agente (oculto, agentes do SalaAgent). Sem eles, cai para PRESET_MEDICO.
+    "PRESET_VOZ": "Ambiance_voz",
+    // Sala de vídeo com o mesmo preset do médico no dr-teleconsulta (07/12/2026): a sala pronta (UI Kit)
+    // fica igual à do tele. Ambiance_video continua criado, sem uso.
+    "PRESET_VIDEO": "Monochro",
+    "PRESET_AGENTE": "Ambiance_agente",
+    // "ligada" faz o SalaAgent pôr os agentes na sala e guardar as falas ao vivo, só para eles.
+    // Não substitui a transcrição do WTM. Precisa de transcription_enabled nos presets de quem fala.
+    "TRANSCRICAO_AGENTES": "ligada",
+    "COPIA_MINUTOS": "5",
+    "AI_GATEWAY": "voither",
+    // AmbiAgent em Gemini na Vertex, como o DoctorAgent (CONVERSA_MODEL e RAPIDO_MODEL do dr-doctor).
+    "GEMINI_API_BASE": "https://aiplatform.googleapis.com",
+    "GCP_PROJECT_ID": "zerozero44",
+    "MODELO_AGENTE": "gemini-4-hydrogen",
+    "MODELO_RAPIDO": "gemini-4-hydrogen",
+    "MODELO_FALA": "@cf/openai/whisper-large-v3-turbo"
+  }
+  // Segredos (wrangler secret put), API do RealtimeKit: CLOUDFLARE_API_TOKEN (preferido, opcional;
+  // o ideal é um token só com permissão do Realtime) ou CLOUDFLARE_API_EMAIL + CLOUDFLARE_API_KEY.
+}

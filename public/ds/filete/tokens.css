@@ -1,0 +1,521 @@
+/* Filete — generated from tokens.json */
+:root, [data-theme="medico"] {
+  --branco: #ffffff; /* Fundo da página e de toda superfície sólida. Branco absoluto, sem cinza nem bege. */
+  --zinco-50: #fafafa; /* Fundo de item pressionado; texto sobre o botão grafite. */
+  --zinco-100: #f4f4f5; /* Trilho de barra, grade de gráfico, fundo de item escolhido sem cor, quadro interno. */
+  --zinco-200: #e4e4e7; /* Borda de 1px de toda superfície de informação, campo, tabela e divisória. */
+  --zinco-300: #d4d4d8; /* Borda que escurece com o cursor ou no toque. */
+  --zinco-400: #a1a1aa; /* Ícone desativado; contorno de foco nas superfícies sem cor de página (2,56:1 sobre branco: só como contorno, nunca texto). */
+  --zinco-500: #71717a; /* Borda de campo em foco no tema sem cor. */
+  --zinco-700: #3f3f46; /* Grafite com cursor. */
+  --zinco-800: #27272a; /* Grafite: botão principal do tema Raiz (o básico). */
+  --zinco-900: #18181b; /* Grafite pressionado; base de todas as sombras. */
+  --tinta: #0a0a0a; /* Texto principal e títulos sobre branco, vidro e acrílico (19,8:1 sobre branco). */
+  --tinta-apagada: #52525b; /* Texto secundário: legenda, rótulo, nota, ícone inativo. 7,7:1 sobre branco, 7,0:1 sobre zinco-100. */
+  --linha: var(--zinco-200); /* Borda de 1px das superfícies de informação (nível 0). */
+  --linha-forte: var(--zinco-300); /* Borda com cursor e no toque. */
+  --cor-medico: oklch(50% 0.113 162); /* Esmeralda da página do médico, fixo em qualquer tema (link para a página do médico, legenda que mostra as páginas). */
+  --cor-paciente: oklch(50% 0.17 268); /* Índigo da página do paciente, fixo em qualquer tema (link para a página do paciente, legenda que mostra as páginas). */
+  --cor-semiologos: oklch(48% 0.17 300); /* Ametista do Semiológos, fixo em qualquer tema (link para o painel, legenda que mostra as páginas). */
+  --acento: oklch(50% 0.113 162); /* Cor da página. Médico: esmeralda. Paciente: índigo. Semiológos: ametista. As três na mesma luminosidade, e a luz (fio, cone, brilho) é toda na cor da página. Raiz (o básico, a cor antiga do WLS): grafite, e a cor fica no fio de três cores. Ação principal, mensagem de quem usa a página, item escolhido, foco, ícone do topo, pegador da folha, luz do topo e do pé da tela. Branco sobre ela: 5,7:1 (médico), 6,2:1 (paciente), 7,1:1 (Semiológos), 14,3:1 (Raiz). */
+  --acento-cursor: #00603f; /* Ação principal com o cursor (86% da cor com preto). */
+  --acento-toque: #004d32; /* Ação principal pressionada (74% da cor com preto). */
+  --acento-suave: #eaf2ee; /* Fundo do item escolhido e das iniciais (9% da cor sobre branco). Texto em `acento` por cima: 5,0:1 (médico), 5,5:1 (paciente). */
+  --acento-linha: #a9cab8; /* Borda do item escolhido, do campo em foco e das iniciais (38% da cor sobre branco). */
+  --acento-coluna: #f1f5f3; /* Fundo da coluna lateral (5% da cor sobre #fcfcfc). */
+  --sobre-acento: #ffffff; /* Texto e ícone sobre `acento`. */
+  --fio-1: var(--acento); /* Primeira cor da luz (fio do topo da página, luz e fio da caixa de mensagem, pegador da folha). Na Raiz, azul; nos outros temas, a cor da página. */
+  --fio-2: var(--acento); /* Cor do meio da luz. Na Raiz, terracota; nos outros temas, a cor da página. */
+  --fio-3: var(--acento); /* Última cor da luz. Na Raiz, ocre; nos outros temas, a cor da página. */
+  --cone: rgba(0, 118, 79, 0.13); /* Luz que cai do refletor (cone radial de 140px abaixo do fio do topo). */
+  --cone-base: rgba(0, 118, 79, 0.07); /* Luz de baixo: esfumado bem sutil que sobe do pé da tela, mais forte no centro e sumindo para os lados. Não tem fio. */
+  --vidro: rgba(255, 255, 255, 0.62); /* Vidro: segmentado, botão sobre conteúdo, caixa de mensagem fora da base. Sempre com `filtro-vidro` e a borda branca. */
+  --vidro-caixa: rgba(255, 255, 255, 0.35); /* Caixa de mensagem no celular: vidro translúcido de opacidade baixa, com borda branca. A luz da caixa aparece através dele. */
+  --base: rgba(252, 252, 252, 0.9); /* Base: a superfície única de borda a borda no topo (barra) e no pé da tela (caixa de mensagem e destinos). Sempre com `filtro-base` e fio de 1px do lado do conteúdo. */
+  --acrilico: rgba(255, 255, 255, 0.72); /* Acrílico: janela, folha, painel lateral, menu, paleta de comandos. Sempre com `filtro-acrilico`, borda branca e sombra de flutuante. */
+  --vidro-escuro: rgba(24, 24, 27, 0.42); /* Vidro sobre vídeo e imagem escura (barra da janela flutuante da sala), com texto #fafafa e borda branca a 14%. */
+  --veu: rgba(250, 250, 250, 0.55); /* Véu claro atrás de janela e folha, com `filtro-veu`. Nunca escuro. */
+  --veu-aviso: rgba(250, 250, 250, 0.42); /* Fundo do aviso: véu translúcido de opacidade baixa, com `filtro-aviso`, borda branca e sombra curta. Texto em `tinta` por cima. */
+  --borda-branca: rgba(255, 255, 255, 0.78); /* Contorno de 1px por dentro do vidro e do acrílico. */
+  --realce: rgba(255, 255, 255, 0.98); /* Realce de 1px no topo interno do vidro e do acrílico. */
+  --contorno-fora: rgba(17, 17, 27, 0.10); /* Fio escuro de 0,5px por fora do vidro e do acrílico. */
+  --sinal-ambar: #f59e0b; /* Falta algo (pagamento pendente, documento a assinar). Só em fio, ponto e esfumado — 2,1:1 sobre branco, nunca texto. */
+  --sinal-verde: #22c55e; /* Agora ou em dia (pago, confirmado). Só em fio, ponto e esfumado. */
+  --sinal-vermelho: #ef4444; /* Deu errado. Fio, ponto, esfumado e borda. */
+  --sinal-lilas: #8b5cf6; /* Novo (chegou agora). Fio, ponto e esfumado. */
+  --ao-vivo: #dc2626; /* Sala aberta agora: ponto com anel, ícone e a palavra. 4,8:1 sobre branco. */
+  --erro-texto: #b23a3a; /* Texto de erro sobre branco (5,9:1). */
+  --c1: #1d6a63; /* Dado 1, verde-petróleo. Séries e categorias de gráficos, na ordem. Aceita texto branco por cima (≥4,9:1). */
+  --c2: #b24f37; /* Dado 2, terracota. Séries e categorias de gráficos, na ordem. Aceita texto branco por cima (≥4,9:1). */
+  --c3: #2d5b8a; /* Dado 3, azul. Séries e categorias de gráficos, na ordem. Aceita texto branco por cima (≥4,9:1). */
+  --c4: #8a6d12; /* Dado 4, ocre. Séries e categorias de gráficos, na ordem. Aceita texto branco por cima (≥4,9:1). */
+  --c5: #6c3f8f; /* Dado 5, violeta. Séries e categorias de gráficos, na ordem. Aceita texto branco por cima (≥4,9:1). */
+  --c6: #a2582c; /* Dado 6, cobre. Séries e categorias de gráficos, na ordem. Aceita texto branco por cima (≥4,9:1). */
+  --c7: #4b5d8f; /* Dado 7, azul-ardósia. Séries e categorias de gráficos, na ordem. Aceita texto branco por cima (≥4,9:1). */
+  --c8: #2e7d4f; /* Dado 8, verde. Séries e categorias de gráficos, na ordem. Aceita texto branco por cima (≥4,9:1). */
+  --gem-aje: var(--c7); /* Grafo: camada de eventos. */
+  --gem-ire: var(--c1); /* Grafo: camada de clusters. */
+  --gem-e: var(--c6); /* Grafo: fluxos. */
+  --gem-epe: var(--c5); /* Grafo: caminhos. */
+  --edl-afetivo: var(--c2); /* EDL: grupo Afetivo. */
+  --edl-cognitivo: var(--c3); /* EDL: grupo Cognitivo. */
+  --edl-linguistico: var(--c1); /* EDL: grupo Linguístico. */
+  --edl-relacional: var(--c5); /* EDL: grupo Relacional. */
+  --sombra-1: 0 0 0 0.5px rgba(24, 24, 27, 0.06), 0 1px 3px rgba(24, 24, 27, 0.05); /* Nível 1: cartão sólido clicável. O cursor só muda a borda. */
+  --sombra-1-cursor: 0 0 0 0.5px rgba(24, 24, 27, 0.04), 0 6px 14px rgba(24, 24, 27, 0.06), 0 14px 32px rgba(24, 24, 27, 0.08); /* Item arrastado ou selecionado que sobe. */
+  --sombra-vidro: inset 0 0 0 1px rgba(255, 255, 255, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.98), 0 0 0 0.5px rgba(17, 17, 27, 0.10), 0 1px 2px rgba(17, 17, 27, 0.07), 0 4px 10px -4px rgba(17, 17, 27, 0.16); /* Vidro: borda branca por dentro, realce no topo, fio escuro de 0,5px por fora e sombra curta. */
+  --sombra-flutuante: inset 0 0 0 1px rgba(255, 255, 255, 0.85), inset 0 1px 0 rgba(255, 255, 255, 1), 0 0 0 0.5px rgba(17, 17, 27, 0.10), 0 12px 32px -8px rgba(17, 17, 27, 0.22); /* Menu, paleta, dica grande: acrílico pequeno sobre a página. */
+  --sombra-janela: inset 0 0 0 1px rgba(255, 255, 255, 0.85), inset 0 1px 0 rgba(255, 255, 255, 1), 0 0 0 0.5px rgba(17, 17, 27, 0.10), 0 24px 60px -18px rgba(17, 17, 27, 0.35); /* Janela, folha e painel lateral: a camada mais alta. */
+  --brilho-fio: 0 0 4px #00764fa6; /* Brilho do fio do topo da página. */
+  --brilho-fio-celular: 0 0 2px #00764f80; /* Brilho do fio do topo no celular: mais contido que `brilho-fio`. */
+  --foco: 0 0 0 1px #00764f80; /* Halo de foco de campo (com a borda em `acento-linha`). A caixa de mensagem não usa halo: em foco acende o fio embaixo. */
+  --anel-vivo: 0 0 0 6px rgba(220, 38, 38, 0); /* Fim do anel do ponto ao vivo (começa em 0 0 0 0 com 55%). */
+}
+[data-theme="paciente"] {
+  --linha: var(--zinco-200);
+  --linha-forte: var(--zinco-300);
+  --acento: oklch(50% 0.17 268);
+  --acento-cursor: #2e469f;
+  --acento-toque: #243881;
+  --acento-suave: #ecf0fb;
+  --acento-linha: #afc0ec;
+  --acento-coluna: #f1f4fa;
+  --sobre-acento: #ffffff;
+  --fio-1: var(--acento);
+  --fio-2: var(--acento);
+  --fio-3: var(--acento);
+  --cone: rgba(58, 88, 195, 0.13);
+  --cone-base: rgba(58, 88, 195, 0.07);
+  --gem-aje: var(--c7);
+  --gem-ire: var(--c1);
+  --gem-e: var(--c6);
+  --gem-epe: var(--c5);
+  --edl-afetivo: var(--c2);
+  --edl-cognitivo: var(--c3);
+  --edl-linguistico: var(--c1);
+  --edl-relacional: var(--c5);
+  --brilho-fio: 0 0 4px #3a58c3a6;
+  --brilho-fio-celular: 0 0 2px #3a58c380;
+  --foco: 0 0 0 1px #3a58c380;
+}
+[data-theme="semiologos"] {
+  --linha: var(--zinco-200);
+  --linha-forte: var(--zinco-300);
+  --acento: oklch(48% 0.17 300);
+  --acento-cursor: #5d3691;
+  --acento-toque: #4b2b76;
+  --acento-suave: #f2eef9;
+  --acento-linha: #c7b8e5;
+  --acento-coluna: #f4f3f9;
+  --sobre-acento: #ffffff;
+  --fio-1: var(--acento);
+  --fio-2: var(--acento);
+  --fio-3: var(--acento);
+  --cone: rgba(110, 62, 173, 0.13);
+  --cone-base: rgba(110, 62, 173, 0.07);
+  --gem-aje: var(--c7);
+  --gem-ire: var(--c1);
+  --gem-e: var(--c6);
+  --gem-epe: var(--c5);
+  --edl-afetivo: var(--c2);
+  --edl-cognitivo: var(--c3);
+  --edl-linguistico: var(--c1);
+  --edl-relacional: var(--c5);
+  --brilho-fio: 0 0 4px #6e3eada6;
+  --brilho-fio-celular: 0 0 2px #6e3ead80;
+  --foco: 0 0 0 1px #6e3ead80;
+}
+[data-theme="raiz"] {
+  --linha: var(--zinco-200);
+  --linha-forte: var(--zinco-300);
+  --acento: #27272a;
+  --acento-cursor: #3f3f46;
+  --acento-toque: #18181b;
+  --acento-suave: #f4f4f5;
+  --acento-linha: #d4d4d8;
+  --acento-coluna: #fafafa;
+  --sobre-acento: #fafafa;
+  --fio-1: #2d5b8a;
+  --fio-2: #b24f37;
+  --fio-3: #8a6d12;
+  --cone: rgba(45, 91, 138, 0.10);
+  --cone-base: rgba(178, 79, 55, 0.06);
+  --gem-aje: var(--c7);
+  --gem-ire: var(--c1);
+  --gem-e: var(--c6);
+  --gem-epe: var(--c5);
+  --edl-afetivo: var(--c2);
+  --edl-cognitivo: var(--c3);
+  --edl-linguistico: var(--c1);
+  --edl-relacional: var(--c5);
+  --brilho-fio: 0 0 5px #2d5b8a80, 0 0 15px #b24f3733;
+  --brilho-fio-celular: 0 0 2px #2d5b8a66, 0 0 6px #b24f3722;
+  --foco: 0 0 0 1px #18181b66;
+}
+:root {
+  --espaco-2: 2px; /* Distância entre linhas de um mesmo item. */
+  --espaco-4: 4px; /* Ícone e texto; rótulo e campo. */
+  --espaco-6: 6px; /* Ícone dentro de botão; itens de menu. */
+  --espaco-8: 8px; /* Entre botões; entre itens de lista. */
+  --espaco-12: 12px; /* Entre cartões; padding de botão e campo. */
+  --espaco-16: 16px; /* Padding de cartão e de menu; entre blocos. */
+  --espaco-20: 20px; /* Padding de janela e painel. */
+  --espaco-24: 24px; /* Entre seções; margem da janela no celular. */
+  --espaco-32: 32px; /* Respiro do topo do conteúdo. */
+  --espaco-40: 40px; /* Margem máxima da página. */
+  --controle: 40px; /* Altura de botão, campo e busca. */
+  --controle-pequeno: 32px; /* Altura de botão dentro de cartão e de menu. */
+  --alvo: 44px; /* Alvo de toque mínimo (ícones da barra e destinos da base). */
+  --barra: 48px; /* Altura da barra do topo, sem contar a área segura do aparelho. */
+  --dock: 52px; /* Altura da linha de destinos dentro da base, no celular. */
+  --coluna: 18rem; /* Largura padrão da coluna lateral (arrasta). */
+  --painel: 26rem; /* Largura do painel lateral. */
+  --janela: 40rem; /* Largura da janela estreita (72rem a larga). */
+  --raio-fio: 2px; /* Fio de luz e trilho fino. */
+  --raio-item: 10px; /* Item de menu, ícone da barra, quadro de número. */
+  --raio-controle: 12px; /* Botão, campo, busca, etiqueta. */
+  --raio-escolha: 14px; /* Escolha (chip grande pressionável). */
+  --raio-cartao: 16px; /* Cartão, menu, paleta. */
+  --raio-janela: 20px; /* Janela, folha (só os cantos de cima no celular), painel. */
+  --raio-pilula: 999px; /* Iniciais, ponto, chip, segmento ativo. */
+  --refletor-recuo: 14%; /* Recuo de cada lado do fio do topo da página (o fio ocupa 72%). */
+  --refletor-altura: 2px; /* Espessura do fio do topo da página, no computador. */
+  --refletor-altura-celular: 1px; /* Espessura do fio do topo da página no celular (até 767px): mais fino que no computador. */
+  --fio-caixa: 1px; /* Fio de luz bem fino na borda de baixo da caixa de mensagem em foco, no computador; contorna a borda e some para os lados. */
+  --fio-caixa-celular: 0.5px; /* O mesmo fio da caixa no celular: o mais fino possível. */
+  --cone-altura: 140px; /* Altura da luz que cai do refletor. */
+  --cone-altura-celular: 90px; /* Altura da luz que cai do fio do topo, no celular: mais contida que no computador. */
+  --cone-base-altura: 90px; /* Altura da luz de baixo, que sobe do pé da tela. */
+  --fio-lado-recuo: 18%; /* Recuo vertical do fio lateral do item. */
+  --esfumado-forca: 18%; /* Força do esfumado de canto (cor de sinal sobre transparente). */
+  --luz-caixa: 6%; /* Força da luz da caixa de mensagem em foco ou com o modelo pensando (cor dos fios sobre transparente): bem clara, mais forte embaixo e mais fraca até em cima, ocupando a caixa inteira. */
+  --filtro-vidro: blur(18px) saturate(1.5); /* backdrop-filter do vidro. */
+  --filtro-base: blur(16px) saturate(1.4); /* backdrop-filter da base (barra do topo e pé da tela). */
+  --filtro-acrilico: blur(24px) saturate(1.6); /* backdrop-filter do acrílico. */
+  --filtro-veu: blur(6px); /* backdrop-filter do véu. */
+  --filtro-aviso: blur(14px) saturate(1.3); /* backdrop-filter do aviso (véu translúcido). */
+  --dur-cor: 150ms; /* Cor, fundo e borda com cursor e toque. */
+  --dur-veu: 200ms; /* Véu entrando e saindo. */
+  --dur-janela: 220ms; /* Janela e menu assentando. */
+  --dur-sair: 250ms; /* Tudo que sai (painel, folha, janela). */
+  --dur-escalonar: 40ms; /* Atraso entre itens que entram em sequência. */
+  --dur-conteudo: 450ms; /* Conteúdo novo subindo 10–12px. */
+  --dur-painel: 550ms; /* Painel lateral e folha entrando. */
+  --dur-luz: 700ms; /* Fio de luz acendendo (escala de 0 a 1 na largura). */
+  --dur-cone: 1400ms; /* Cone de luz aparecendo. */
+  --dur-esqueleto: 1.4s; /* Carregando (opacidade 1 ↔ 0,45). */
+  --dur-vivo: 1.6s; /* Anel do ponto ao vivo. */
+  --dur-respirar: 7s; /* Esfumado de canto que respira (ida e volta); luz da caixa de mensagem em foco, movendo-se de leve. */
+  --dur-pensar: 5s; /* Luz da caixa de mensagem enquanto o modelo pensa: o mesmo movimento, um pouco mais rápido. */
+  --curva-assentar: cubic-bezier(0.2, 0.8, 0.2, 1); /* Janela, menu e luz: chega rápido e assenta devagar. */
+  --curva-entrar: cubic-bezier(0.215, 0.61, 0.355, 1); /* Painel e folha entrando (power3.out). */
+  --curva-conteudo: cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Conteúdo novo e mensagens (power2.out). */
+  --curva-sair: cubic-bezier(0.55, 0.085, 0.68, 0.53); /* Tudo que sai (power2.in). */
+  --camada-conteudo: 1; /* Conteúdo. */
+  --camada-barra: 40; /* Barra do topo e base do pé da tela. */
+  --camada-menu: 45; /* Menu, paleta, dica. */
+  --camada-painel: 50; /* Painel lateral. */
+  --camada-luz: 55; /* Fio do topo da página e luz de baixo. */
+  --camada-veu: 60; /* Véu. */
+  --camada-janela: 61; /* Janela e folha. */
+  --camada-flutuante: 65; /* Janela pequena flutuante (sala). */
+  --camada-aviso: 70; /* Aviso. */
+  --font-marca: "Lexend Marca", "Lexend", ui-sans-serif, system-ui, sans-serif;
+  --font-titulo: "Commissioner", ui-sans-serif, system-ui, sans-serif;
+  --font-cartao: "Mulish", ui-sans-serif, system-ui, sans-serif;
+  --font-texto: "Nunito Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-enfase: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-rotulo: "Lexend", ui-sans-serif, system-ui, sans-serif;
+  --font-numero: "Familjen Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-navegacao: "League Spartan", ui-sans-serif, system-ui, sans-serif;
+  --font-subtitulo: "Rethink Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-space-grotesk: 'Space Grotesk', sans-serif;
+  --text-marca: 200 20px/1.1 var(--font-marca); /* Nome na barra do topo e no PDF, como no site: Lexend fina, nome em 200 e "Dr." em 150 na tinta-apagada; 18px no celular. */
+  --text-titulo-grande: 300 59px/1.05 var(--font-subtitulo); /* Título de boas-vindas e de página inteira (40px no celular). */
+  --text-titulo-pagina: 300 28px/1.2 var(--font-titulo); /* Título da área de conteúdo. */
+  --text-titulo-janela: 300 18px/1.2 var(--font-cartao); /* Título de janela, folha, painel e seção. */
+  --text-titulo-cartao: 500 15px/1.3 var(--font-cartao); /* Título de cartão e nome em lista. */
+  --text-texto: 400 14px/1.55 var(--font-texto); /* Texto de interface. */
+  --text-leitura: 400 15px/1.6 var(--font-cartao); /* Texto corrido longo (documentos, leitura do caso, conversa). */
+  --text-notas-listas: 500 14px/1.4 var(--font-subtitulo); /* Notas e listas destacadas (Lexend 600). */
+  --text-subtitulo: 330 13px/1.4 var(--font-subtitulo); /* Mês, primeira coluna de lista (Rethink Sans). */
+  --text-legenda: 400 11px/1.4 var(--font-rotulo); /* Segunda linha de item, metadado, estado (Schibsted Grotesk). */
+  --text-nota: 430 12px/1.45 var(--font-enfase); /* Nota sob título de cartão de dados. */
+  --text-rotulo: 330 11px/1.4 var(--font-navegacao); /* Rótulo de campo. */
+  --text-sobretitulo: 300 10px/1.4 var(--font-enfase); /* Grupo dentro de menu e paleta, em caixa alta. */
+  --text-campo: 300 14px/20px var(--font-rotulo); /* Texto digitado em campo (16px no celular). */
+  --text-botao: 400 12px/16px var(--font-cartao); /* Botão. */
+  --text-navegacao: 300 13px/1.4 var(--font-navegacao); /* Item de navegação (ativo 500). */
+  --text-numeros: 300 13px/1.4 var(--font-enfase); /* Horário, valor, contagem (Familjen Grotesk, tabular). */
+  --text-numero-destaque: 300 28px/1.2 var(--font-space-grotesk); /* Número de indicador (Commissioner, tabular). */
+}
+.marca {
+  font-family: var(--font-marca);
+  font-size: 20px;
+  line-height: 1.1;
+  font-weight: 200;
+  letter-spacing: -0.065em;
+}
+.titulo-grande {
+  font-family: var(--font-subtitulo);
+  font-size: 59px;
+  line-height: 1.05;
+  font-weight: 300;
+  letter-spacing: -0.04em;
+}
+.titulo-pagina {
+  font-family: var(--font-titulo);
+  font-size: 28px;
+  line-height: 1.2;
+  font-weight: 300;
+  letter-spacing: -0.04em;
+}
+.titulo-janela {
+  font-family: var(--font-cartao);
+  font-size: 18px;
+  line-height: 1.2;
+  font-weight: 300;
+  letter-spacing: 0;
+}
+.titulo-cartao {
+  font-family: var(--font-cartao);
+  font-size: 15px;
+  line-height: 1.3;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.texto {
+  font-family: var(--font-texto);
+  font-size: 14px;
+  line-height: 1.55;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.leitura {
+  font-family: var(--font-cartao);
+  font-size: 15px;
+  line-height: 1.6;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.notas-listas {
+  font-family: var(--font-subtitulo);
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.subtitulo {
+  font-family: var(--font-subtitulo);
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 330;
+  letter-spacing: 0;
+}
+.legenda {
+  font-family: var(--font-rotulo);
+  font-size: 11px;
+  line-height: 1.4;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.nota {
+  font-family: var(--font-enfase);
+  font-size: 12px;
+  line-height: 1.45;
+  font-weight: 430;
+  letter-spacing: 0;
+}
+.rotulo {
+  font-family: var(--font-navegacao);
+  font-size: 11px;
+  line-height: 1.4;
+  font-weight: 330;
+  letter-spacing: 0;
+}
+.sobretitulo {
+  font-family: var(--font-enfase);
+  font-size: 10px;
+  line-height: 1.4;
+  font-weight: 300;
+  letter-spacing: 0.06em;
+}
+.campo {
+  font-family: var(--font-rotulo);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 300;
+  letter-spacing: 0;
+}
+.botao {
+  font-family: var(--font-cartao);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+.navegacao {
+  font-family: var(--font-navegacao);
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 300;
+  letter-spacing: 0;
+}
+.numeros {
+  font-family: var(--font-enfase);
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 300;
+  letter-spacing: -0.03em;
+}
+.numero-destaque {
+  font-family: var(--font-space-grotesk);
+  font-size: 28px;
+  line-height: 1.2;
+  font-weight: 300;
+  letter-spacing: 0;
+}
+@font-face {
+  font-family: "Commissioner";
+  src: url("fonts/Commissioner-LatinExt.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Commissioner";
+  src: url("fonts/Commissioner-Latin.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Mulish";
+  src: url("fonts/Mulish-LatinExt.woff2") format("woff2");
+  font-weight: 200 1000;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Mulish";
+  src: url("fonts/Mulish-Latin.woff2") format("woff2");
+  font-weight: 200 1000;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Familjen Grotesk";
+  src: url("fonts/FamiljenGrotesk-LatinExt.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Familjen Grotesk";
+  src: url("fonts/FamiljenGrotesk-Latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Lexend Marca";
+  src: url("fonts/Lexend-LatinExt.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Lexend Marca";
+  src: url("fonts/Lexend-Latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "League Spartan";
+  src: url("fonts/LeagueSpartan-LatinExt.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "League Spartan";
+  src: url("fonts/LeagueSpartan-Latin.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Lexend";
+  src: url("fonts/Lexend-LatinExt.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Lexend";
+  src: url("fonts/Lexend-Latin.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Nunito Sans";
+  src: url("fonts/NunitoSans-LatinExt.woff2") format("woff2");
+  font-weight: 300 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Nunito Sans";
+  src: url("fonts/NunitoSans-Latin.woff2") format("woff2");
+  font-weight: 300 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Rethink Sans";
+  src: url("fonts/RethinkSans-LatinExt.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Rethink Sans";
+  src: url("fonts/RethinkSans-Latin.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("fonts/SchibstedGrotesk-LatinExt.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("fonts/SchibstedGrotesk-Latin.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
