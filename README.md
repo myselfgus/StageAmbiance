@@ -1,12 +1,24 @@
 <p align="center">
-  <img src="docs/marca/ambiance-logo.svg" alt="Ambiance" width="560">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/marca/voither-fina-escuro.svg">
+    <img src="docs/marca/voither-fina.svg" alt="Voither" width="240">
+  </picture>
 </p>
 
 <p align="center">
-  <img alt="Em produção" src="https://img.shields.io/badge/status-em%20produ%C3%A7%C3%A3o-98515e?style=flat-square">
-  <img alt="Cloudflare Workers" src="https://img.shields.io/badge/Cloudflare-Workers%20%C2%B7%20Agents%20SDK-7a3f4a?style=flat-square">
-  <img alt="RealtimeKit" src="https://img.shields.io/badge/v%C3%ADdeo-RealtimeKit-98515e?style=flat-square">
-  <img alt="MCP e A2A" src="https://img.shields.io/badge/acesso-MCP%20%C2%B7%20A2A%20%C2%B7%20RPC-7a3f4a?style=flat-square">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/marca/ambiance-logo-escuro.svg">
+    <img src="docs/marca/ambiance-logo.svg" alt="Voither Ambiance" width="340">
+  </picture>
+</p>
+
+<h1 align="center">Voither Ambiance · gravação, sala de vídeo e documentação da consulta</h1>
+
+<p align="center">
+  <img alt="Em produção" src="https://img.shields.io/badge/status-em%20produ%C3%A7%C3%A3o-AF283D?style=flat-square">
+  <img alt="Cloudflare Workers" src="https://img.shields.io/badge/Cloudflare-Workers%20%C2%B7%20Agents%20SDK-AF283D?style=flat-square">
+  <img alt="RealtimeKit" src="https://img.shields.io/badge/v%C3%ADdeo-RealtimeKit-AF283D?style=flat-square">
+  <img alt="MCP e A2A" src="https://img.shields.io/badge/acesso-MCP%20%C2%B7%20A2A%20%C2%B7%20RPC-AF283D?style=flat-square">
 </p>
 
 <p align="center">
@@ -23,6 +35,7 @@ Dois agentes vivem aqui. O **AmbiAgent** acompanha o dia do médico por voz e po
 
 ## Sumário
 
+- [Na Voither](#na-voither)
 - [O que o Ambiance faz](#o-que-o-ambiance-faz)
 - [Arquitetura](#arquitetura)
 - [Ciclo de vida da consulta](#ciclo-de-vida-da-consulta)
@@ -38,10 +51,59 @@ Dois agentes vivem aqui. O **AmbiAgent** acompanha o dia do médico por voz e po
 - [Ligações com a plataforma](#ligações-com-a-plataforma)
 - [Segurança e privacidade](#segurança-e-privacidade)
 - [Identidade visual](#identidade-visual)
+- [Recursos e dados](#recursos-e-dados)
 - [Tecnologia](#tecnologia)
+- [Comandos](#comandos)
 - [Estrutura do repositório](#estrutura-do-repositório)
 - [Testes](#testes)
+- [Sobre esta cópia pública](#sobre-esta-cópia-pública)
 - [Autoria](#autoria)
+
+## Na Voither
+
+A **Voither** é a plataforma. Cada módulo dela tem um nome, um ícone e uma cor. Este repositório é o **Voither Ambiance** (Worker `s-ambiance`).
+
+| | Módulo | Papel | Cor | Código público |
+|---|---|---|---|---|
+| <img src="docs/marca/praticien.svg" alt="" height="22"> | Voither Praticien | médico | esmeralda `#00764F` | [StagePraticien](https://github.com/myselfgus/StagePraticien) |
+| <img src="docs/marca/utente.svg" alt="" height="22"> | Voither Utente | paciente | safira `#3A58C3` | [WorkerPatientAgent](https://github.com/myselfgus/WorkerPatientAgent) |
+| <img src="docs/marca/kalender.svg" alt="" height="22"> | Voither Kalender | agenda | água-marinha `#008399` | [StageSchedular](https://github.com/myselfgus/StageSchedular) |
+| <img src="docs/marca/ambiance.svg" alt="" height="22"> | **Voither Ambiance** | consulta | rubi `#AF283D` | [StageAmbiance](https://github.com/myselfgus/StageAmbiance), [WorkerScribeMeetings](https://github.com/myselfgus/WorkerScribeMeetings) |
+| <img src="docs/marca/sema.svg" alt="" height="22"> | Voither Sema | linguagem | ametista `#7945AB` | [StageSemiolex](https://github.com/myselfgus/StageSemiolex) |
+| <img src="docs/marca/apotheca.svg" alt="" height="22"> | Voither Apotheca | prescrição | topázio `#AB7306` | [apotheca](https://github.com/myselfgus/apotheca) |
+| <img src="docs/marca/ward.svg" alt="" height="22"> | Voither Ward | gestão | cornalina `#B64E10` | — |
+| <img src="docs/marca/polypress.svg" alt="" height="22"> | Voither Polypress | mídia | turmalina `#A8347F` | [WorkerMultimodalMedia](https://github.com/myselfgus/WorkerMultimodalMedia) |
+
+Infraestrutura comum aos módulos: [WorkerDevelopWorker](https://github.com/myselfgus/WorkerDevelopWorker), [UsersAccessEntrance](https://github.com/myselfgus/UsersAccessEntrance), [TrainingNewTrainees](https://github.com/myselfgus/TrainingNewTrainees), [LinguisticClinicalCorpus](https://github.com/myselfgus/LinguisticClinicalCorpus), [StageRTT](https://github.com/myselfgus/StageRTT), [StageMCP](https://github.com/myselfgus/StageMCP).
+
+### Com quem este serviço conversa
+
+```mermaid
+flowchart LR
+  n_s_ambiance(["Voither Ambiance<br/>s-ambiance"]):::ambiance
+  n_uae["UAE<br/>uae"]
+  n_dr_agenda["Voither Kalender<br/>dr-agenda"]:::kalender
+  n_dr_teleconsulta["RTT<br/>dr-teleconsulta"]
+  n_dr_clientes["Voither Utente<br/>dr-clientes"]:::utente
+  n_wtm["WTM<br/>wtm"]
+  n_wsm["WSM<br/>wsm"]:::ambiance
+  n_dr_doctor["Voither Praticien<br/>dr-doctor"]:::praticien
+  n_s_ambiance -->|"fetch"| n_uae
+  n_s_ambiance -->|"AgendaRPC"| n_dr_agenda
+  n_s_ambiance -->|"TeleconsultaRPC"| n_dr_teleconsulta
+  n_s_ambiance -->|"ClientesRPC"| n_dr_clientes
+  n_s_ambiance -->|"WtmRPC · fetch"| n_wtm
+  n_s_ambiance -->|"WsmRPC"| n_wsm
+  n_s_ambiance -->|"DoctorRPC"| n_dr_doctor
+  n_dr_doctor -->|"AmbianceRPC"| n_s_ambiance
+  classDef praticien stroke:#00764F,stroke-width:2px
+  classDef utente stroke:#3A58C3,stroke-width:2px
+  classDef kalender stroke:#008399,stroke-width:2px
+  classDef ambiance stroke:#AF283D,stroke-width:2px
+  style n_s_ambiance stroke-width:4px
+```
+
+As setas vêm das ligações de serviço declaradas no `wrangler.jsonc` deste repositório e dos outros repositórios públicos da Voither. O rótulo da seta é o ponto de entrada chamado (`fetch` quando a chamada é HTTP).
 
 ## O que o Ambiance faz
 
@@ -64,7 +126,7 @@ flowchart LR
     subgraph Entradas
         WEB["Tela do médico<br/>ui/"]
         DOC["Página do médico<br/>Praticien"]
-        PAC["Página do paciente<br/>Usager"]
+        PAC["Página do paciente<br/>Utente"]
         MCP["MCP<br/>OAuth"]
         A2A["A2A<br/>JSON-RPC 2.0"]
     end
@@ -79,11 +141,11 @@ flowchart LR
         CMD["agentes/comandos.ts<br/>liberar · encerrar"]
     end
 
-    subgraph Plataforma
+    subgraph Voither
         UAE["UAE · entrada"]
         AG["Agenda"]
         TE["Teleconsulta"]
-        CL["Usager · cadastro e sessão"]
+        CL["Utente · cadastro e sessão"]
         WTM["WTM · transcrição"]
         WSM["WSM · documentação"]
         DR["Praticien · DoctorAgent"]
@@ -170,7 +232,7 @@ sequenceDiagram
     actor M as Médico
     participant A as Ambiance
     participant S as Sala (RealtimeKit)
-    participant C as Sessão da consulta (Usager)
+    participant C as Sessão da consulta (Utente)
     participant T as Transcrição (WTM)
     participant D as Documentação (WSM)
 
@@ -195,7 +257,7 @@ sequenceDiagram
     A-->>M: documentos prontos para conferir
 ```
 
-A sessão da consulta é um Workflow durável do [Usager](https://github.com/myselfgus/StageUsager), com uma instância por consulta. O Ambiance só o aciona e lê o andamento.
+A sessão da consulta é um Workflow durável do [Utente](https://github.com/myselfgus/StageUsager), com uma instância por consulta. O Ambiance só o aciona e lê o andamento.
 
 ## Cópia de segurança da gravação
 
@@ -309,7 +371,7 @@ stateDiagram-v2
 
 ## O lado do paciente
 
-O paciente entra pela aba **Consulta** da página dele ([Usager](https://github.com/myselfgus/StageUsager)). Esse caminho é separado do lado do médico: nenhuma rota do médico responde ali.
+O paciente entra pela aba **Consulta** da página dele ([Utente](https://github.com/myselfgus/StageUsager)). Esse caminho é separado do lado do médico: nenhuma rota do médico responde ali.
 
 ```mermaid
 stateDiagram-v2
@@ -387,12 +449,12 @@ Cartão do agente em `/a2a/.well-known/agent-card.json` e JSON-RPC 2.0 em `/a2a`
 | [UAE](https://github.com/myselfgus/UsersAccessEntrance) | entrada e sessão do médico |
 | [Agenda](https://github.com/myselfgus/StageSchedular) | horários do dia, abrir, registrar e encerrar a consulta |
 | [Teleconsulta](https://github.com/myselfgus/StageRTT) | sala e participantes |
-| [Usager](https://github.com/myselfgus/StageUsager) | cadastro, sala fixa do paciente e a sessão da consulta |
+| [Utente](https://github.com/myselfgus/StageUsager) | cadastro, sala fixa do paciente e a sessão da consulta |
 | [WTM](https://github.com/myselfgus/WorkerTranscribeMeeting) | transcrição integral e envio de gravações |
 | [WSM](https://github.com/myselfgus/WorkerScribeMeetings) | nota e documentos da consulta |
 | [Praticien](https://github.com/myselfgus/StagePraticien) | leituras do consultório para o AmbiAgent: cadastro, agenda, pasta e memória do paciente |
 
-Outros serviços da mesma plataforma, sem chamada direta daqui: [WSK](https://github.com/myselfgus/WorkerPatientAgent) (agente clínico de cada paciente), [Semiolex](https://github.com/myselfgus/StageSemiolex) (análise da linguagem nas consultas) e [Apotheca](https://github.com/myselfgus/apotheca) (receitas e documentos médicos assinados).
+Outros serviços da mesma plataforma, sem chamada direta daqui: [WSK](https://github.com/myselfgus/WorkerPatientAgent) (agente clínico de cada paciente), [Sema](https://github.com/myselfgus/StageSemiolex) (análise da linguagem nas consultas) e [Apotheca](https://github.com/myselfgus/apotheca) (receitas e documentos médicos assinados).
 
 ## Segurança e privacidade
 
@@ -408,7 +470,7 @@ Outros serviços da mesma plataforma, sem chamada direta daqui: [WSK](https://gi
 
 <p align="center"><img src="docs/marca/ambiance.svg" alt="Ícone do Ambiance" width="96"></p>
 
-A marca são **ondas de som em barras** ao lado de linhas de texto: a fala que vira registro. O acento é o **rubi** (`#98515e` na marca; `oklch(50% 0.17 15)` na interface), sobre o design system **Filete**: branco e zinco, filete fino como fio de seção, sem caixas coloridas.
+A marca são **ondas de som em barras** ao lado de linhas de texto: a fala que vira registro. O acento é o **rubi** (`#AF283D` na marca; `oklch(50% 0.17 15)` na interface), sobre o design system **Filete**: branco e zinco, filete fino como fio de seção, sem caixas coloridas.
 
 | Tipografia | Uso |
 |---|---|
@@ -417,7 +479,37 @@ A marca são **ondas de som em barras** ao lado de linhas de texto: a fala que v
 | **Nunito Sans** | texto corrido |
 | **Familjen Grotesk** | números e horários |
 
-<p align="center"><img src="docs/marca/plataforma.svg" alt="Plataforma: Usager, Ambiance, Semiolex, Praticien e Apotheca" width="100%"></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/marca/modulos-escuro.svg"><img src="docs/marca/modulos.svg" alt="Módulos da Voither: Praticien, Utente, Kalender, Ambiance, Sema, Apotheca, Ward e Polypress" width="520"></picture></p>
+
+## Recursos e dados
+
+Onde este Worker guarda dados e o que ele usa da Cloudflare, lido do `wrangler.jsonc`.
+
+```mermaid
+flowchart LR
+  W(["Worker<br/>s-ambiance"])
+  W --- r1[("R2<br/>audiocalls")]
+  W --- r2[("R2<br/>wai-bucket")]
+  W --- r3[("KV<br/>OAUTH_KV")]
+  W --- r4{{"Durable Object<br/>AmbiAgent"}}
+  W --- r5{{"Durable Object<br/>SalaAgent"}}
+  W --- r6[/"Workflow<br/>dr-clientes-sessao"/]
+  W --- r7["Workers AI"]
+  W --- r8["Secrets Store"]
+  W --- r9["Arquivos estáticos"]
+```
+
+| Recurso | Nome | Binding |
+|---|---|---|
+| R2 | `audiocalls` | `COPIA` |
+| R2 | `wai-bucket` | `BUCKET` |
+| KV | `OAUTH_KV` | `OAUTH_KV` |
+| Durable Object | `AmbiAgent` | `AmbiAgent` |
+| Durable Object | `SalaAgent` | `SalaAgent` |
+| Workflow | `dr-clientes-sessao` | `SESSAO` |
+| Workers AI | — | — |
+| Secrets Store | — | — |
+| Arquivos estáticos | — | — |
 
 ## Tecnologia
 
@@ -426,7 +518,7 @@ A marca são **ondas de som em barras** ao lado de linhas de texto: a fala que v
 | Cloudflare Workers | aplicação e entrega das telas |
 | Agents SDK e Durable Objects (SQLite) | AmbiAgent e SalaAgent |
 | RealtimeKit | sala de vídeo, gravação, participantes e agentes na sala |
-| Workflows | sessão da consulta até a transcrição (no Usager) |
+| Workflows | sessão da consulta até a transcrição (no Utente) |
 | R2 | cópia de segurança das gravações e pasta do paciente |
 | KV | dados do OAuth do MCP |
 | Gemini (Vertex AI) | conversa do AmbiAgent |
@@ -434,6 +526,20 @@ A marca são **ondas de som em barras** ao lado de linhas de texto: a fala que v
 | MCP, MCP Apps e A2A | acesso por assistentes e por outros agentes |
 | TypeScript sem framework e esbuild | tela do médico, do paciente e do app no MCP |
 | Vitest | testes |
+
+## Comandos
+
+| Comando | O que roda |
+|---|---|
+| `npm run build:ui` | `node scripts/build-ui.mjs` |
+| `npm run build` | `npm run build:ui && wrangler deploy --dry-run --outdir dist` |
+| `npm run dev` | `npm run build:ui && wrangler dev` |
+| `npm run deploy` | `npm run build:ui && wrangler deploy` |
+| `npm run typecheck` | `tsc --noEmit -p tsconfig.json && tsc --noEmit -p ui/tsconfig.json && tsc --noEmit -p ui-mcp/tsconfig.json && tsc --noEmit -p ui-paciente/tsconfig.json` |
+| `npm run test` | `vitest run` |
+| `npm run check` | `npm run typecheck && npm run test && npm run build` |
+
+Nesta cópia, os endereços e identificadores do `wrangler.jsonc` são exemplos. Para publicar, é preciso trocar pelos da própria conta Cloudflare.
 
 ## Estrutura do repositório
 
@@ -477,6 +583,13 @@ test/                 testes
 ## Testes
 
 Os testes cobrem o núcleo das consultas, o preparo, a transcrição, a cópia de segurança, os dois agentes, os comandos de liberar e encerrar, as rotas da tela e do paciente, o MCP com OAuth, o cliente da sala e as telas. As regras dos agentes ficam em módulos puros, sem dependência de rede, para serem testadas direto.
+
+## Sobre esta cópia pública
+
+- **Estado do código:** igual ao da fonte em 08/12/2026 (commit `d3b4609` da fonte).
+- **O que muda em relação à fonte:** 10 arquivos, em que endereços e identificadores de implantação foram trocados por exemplos. Os outros arquivos de código são idênticos, um a um.
+- **O que não vem:** as notas internas de desenvolvimento e o histórico de commits, que ficam na fonte.
+- **Uso:** público para leitura; todos os direitos reservados. Veja [LICENSE](LICENSE).
 
 ## Autoria
 
